@@ -1,0 +1,4302 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTUREPATH 2035 — Kelajak Kasblari va Daromad Tahlili Platformasi</title>
+  <meta name="description" content="Kelajak Kasblari va Daromad Tahlili Platformasi — 2018-2035 maosh evolyutsiyasi, AI xavf indeksi, sohalar tahlili va shaxsiy karyera pasporti." />
+  <meta property="og:title" content="FUTUREPATH 2035 — Kelajak Kasblari va Daromad Tahlili Platformasi" />
+  <meta property="og:description" content="2018–2035 yillar kesimida O‘zbekiston va Global bozor kasblari daromad tahlili, AI xavf indeksi, aqlli karyera maslahatchisi va 2035 pasporti." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #060913;
+      --bg-elevated: #0b1121;
+      --surface-glass: rgba(15, 23, 42, 0.72);
+      --surface-glass-strong: rgba(15, 23, 42, 0.88);
+      --surface-subtle: rgba(255, 255, 255, 0.035);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #00f5d4;
+      --accent-violet: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-coral: #f43f5e;
+      --accent-gold: #f59e0b;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --container-max: 1260px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient animated background orbs */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.12), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(0, 245, 212, 0.09), transparent 42%),
+                  var(--bg-base);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.32;
+      will-change: transform;
+      animation: orbFloat 22s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 520px; height: 520px;
+      top: -160px; left: -120px;
+      background: radial-gradient(circle, rgba(0, 245, 212, 0.45), transparent 70%);
+    }
+    .orb-2 {
+      width: 580px; height: 580px;
+      top: 32%; right: -180px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.45), transparent 70%);
+      animation-delay: -7s;
+    }
+    .orb-3 {
+      width: 440px; height: 440px;
+      bottom: -140px; left: 28%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.3), transparent 70%);
+      animation-delay: -13s;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(38px, -28px, 0) scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .passport-card::before { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text-primary);
+    }
+    h1 {
+      font-size: clamp(2.15rem, 4.1vw, 3.4rem);
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+    p { margin: 0; color: var(--text-secondary); }
+    .num {
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+    }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .meta-sep { opacity: 0.45; }
+
+    /* Container & Layout */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Futuristic Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(6, 9, 19, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 70px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      flex-shrink: 0;
+    }
+    .brand-year { color: var(--accent-cyan); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link {
+      background: transparent;
+      border: 0;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      position: relative;
+      transition: color 160ms var(--ease-out), background 160ms var(--ease-out);
+    }
+    .nav-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .nav-link[aria-current="page"] {
+      color: var(--accent-cyan);
+      background: rgba(0, 245, 212, 0.08);
+    }
+    .nav-link[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 13px; right: 13px; bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent-cyan);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Global Market Switcher */
+    .market-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-hairline);
+    }
+    .market-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .market-btn[aria-pressed="true"] {
+      background: var(--accent-cyan);
+      color: #060913;
+    }
+    .market-btn:not([aria-pressed="true"]):hover {
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: transform 160ms var(--ease-out), background 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #060913;
+    }
+    .btn-primary:hover { background: #33fae0; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+    }
+    .btn-violet {
+      background: var(--accent-violet);
+      color: #ffffff;
+    }
+    .btn-violet:hover { background: #9d74f7; }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.24); }
+    .btn-sm {
+      font-size: 13px;
+      padding: 7px 13px;
+      min-height: 36px;
+    }
+    .user-nav-btn {
+      max-width: 175px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(6, 9, 19, 0.96);
+      padding: 16px 24px 20px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer-links {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .mobile-drawer-links .nav-link {
+      text-align: left;
+      width: 100%;
+    }
+    .mobile-drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Main Content & Views */
+    main {
+      padding: 36px 0 64px;
+      min-height: calc(100vh - 340px);
+    }
+    .view { display: none; }
+    .view.active {
+      display: block;
+      animation: viewFade 220ms var(--ease-out);
+    }
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Surface System (Single-Elevation Depth) */
+    .glass-panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+    .glass-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .hero-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      letter-spacing: 0.02em;
+    }
+    .hero-lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .hero-spotlight {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.58));
+    }
+    .spotlight-rows {
+      display: grid;
+      gap: 14px;
+    }
+    .spotlight-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .spotlight-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .spotlight-bar-track {
+      grid-column: 1 / -1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .spotlight-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: transform 300ms var(--ease-out);
+      transform-origin: left;
+    }
+
+    /* KPI Strip (Full width 4-col below Hero) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .kpi-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-label { font-size: 13px; color: var(--text-muted); }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .kpi-sub { font-size: 12.5px; color: var(--text-secondary); }
+
+    /* Section Headers & Toolbars */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .section-head p {
+      margin-top: 6px;
+      max-width: 66ch;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 380px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .input, .select {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(6, 9, 19, 0.72);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      transition: border-color 160ms var(--ease-out);
+    }
+    .input:hover, .select:hover { border-color: var(--border-strong); }
+    .search-input { padding-left: 38px; }
+    .select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 38px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px 16px;
+      cursor: pointer;
+    }
+    .select option { background: #0b1121; color: #f8fafc; }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hairline);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn[aria-pressed="true"], .seg-btn[aria-selected="true"] {
+      background: rgba(0, 245, 212, 0.16);
+      color: var(--accent-cyan);
+    }
+
+    /* Salary Evolution Table & Bars */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+    }
+    table.data-table th {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+    table.data-table th.num-col, table.data-table td.num-col { text-align: right; }
+    table.data-table td {
+      padding: 15px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr {
+      transition: background 150ms var(--ease-out);
+    }
+    table.data-table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    table.data-table tbody tr:last-child td { border-bottom: 0; }
+
+    .prof-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+    .prof-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .salary-main {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .salary-alt {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .growth-pos { color: var(--accent-emerald); font-weight: 700; }
+    .growth-neg { color: var(--accent-coral); font-weight: 700; }
+    .growth-flat { color: var(--accent-gold); font-weight: 700; }
+
+    /* Mini 3-year evolution bars inside table */
+    .evo-bars {
+      display: grid;
+      gap: 4px;
+      min-width: 148px;
+    }
+    .evo-bar-line {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .evo-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .evo-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .evo-2018 { background: #64748b; }
+    .evo-2026 { background: var(--accent-violet); }
+    .evo-2035-up { background: var(--accent-cyan); }
+    .evo-2035-down { background: var(--accent-coral); }
+
+    /* AI Risk Meter */
+    .risk-cell { min-width: 138px; }
+    .risk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+    .risk-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .risk-fill { height: 100%; border-radius: 99px; }
+    .risk-low { color: var(--accent-emerald); }
+    .risk-mid { color: var(--accent-gold); }
+    .risk-high { color: var(--accent-coral); }
+    .bg-low { background: var(--accent-emerald); }
+    .bg-mid { background: var(--accent-gold); }
+    .bg-high { background: var(--accent-coral); }
+
+    /* Sector Deep-Dive */
+    .sector-gap-banner {
+      display: grid;
+      grid-template-columns: 1.1fr auto 1.1fr auto;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .gap-divider {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      text-align: center;
+    }
+    .gap-multiplier {
+      text-align: right;
+    }
+    .gap-multiplier-val {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      line-height: 1.1;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .career-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .career-card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .career-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Compare Mode (Kasb vs Kasb) */
+    .compare-selects {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+    .vs-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--accent-violet);
+      padding-bottom: 10px;
+      text-align: center;
+    }
+    .compare-rows {
+      display: grid;
+      gap: 14px;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 170px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .compare-row:last-child { border-bottom: 0; }
+    .compare-metric-name {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .compare-side-a { text-align: right; }
+    .compare-side-b { text-align: left; }
+    .compare-bar-wrap {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      margin-top: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+    .compare-side-a .compare-bar-wrap { justify-content: flex-end; }
+    .compare-bar-a { height: 100%; background: var(--accent-cyan); border-radius: 99px; }
+    .compare-bar-b { height: 100%; background: var(--accent-violet); border-radius: 99px; }
+    .winner-text { color: var(--accent-cyan); }
+
+    /* Advisor Module */
+    .advisor-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .step-block {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .step-block:last-of-type { border-bottom: 0; margin-bottom: 16px; padding-bottom: 0; }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .check-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.025);
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out);
+    }
+    .check-option:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .check-option:has(input:checked) {
+      border-color: rgba(0, 245, 212, 0.55);
+      background: rgba(0, 245, 212, 0.08);
+      color: var(--text-primary);
+    }
+    .check-option input {
+      accent-color: var(--accent-cyan);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+      height: 6px;
+    }
+    .form-error {
+      color: #fda4af;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .rec-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.025);
+      margin-bottom: 14px;
+    }
+    .rec-card.top-pick {
+      border-color: rgba(0, 245, 212, 0.42);
+      background: rgba(0, 245, 212, 0.05);
+    }
+    .rec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .match-score {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+    .skill-gap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .skill-list {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+      display: grid;
+      gap: 5px;
+      font-size: 13px;
+    }
+    .skill-have { color: var(--accent-emerald); }
+    .skill-need { color: var(--accent-gold); }
+
+    /* Lab Sub-Navigation & Panels */
+    .lab-tabs { margin-bottom: 24px; }
+    .lab-panel { display: none; }
+    .lab-panel.active { display: block; }
+
+    /* ROI Calculator */
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .field-group {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .field-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .roi-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .roi-stat {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-hairline);
+    }
+    .roi-bars { display: grid; gap: 14px; }
+    .roi-bar-row { display: grid; gap: 6px; }
+    .roi-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+    }
+    .roi-bar-track {
+      height: 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .roi-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 320ms var(--ease-out);
+    }
+
+    /* Myths vs Reality */
+    .myths-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .myth-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-hairline);
+    }
+    .myth-col { padding-right: 16px; border-right: 1px solid var(--border-hairline); }
+    .myth-label-bad {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-coral);
+      margin-bottom: 6px;
+    }
+    .myth-label-good {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      margin-bottom: 6px;
+    }
+
+    /* Interactive RPG Skill-Tree */
+    .rpg-meter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .rpg-salary-display {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--accent-cyan);
+      line-height: 1.1;
+    }
+    .rpg-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+    .rpg-node {
+      text-align: left;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: rgba(6, 9, 19, 0.65);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), background 180ms var(--ease-out);
+    }
+    .rpg-node:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .rpg-node.unlocked {
+      border-color: rgba(0, 245, 212, 0.72);
+      background: linear-gradient(160deg, rgba(0, 245, 212, 0.14), rgba(139, 92, 246, 0.12));
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.16);
+      color: var(--text-primary);
+    }
+    .rpg-level-tag {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .rpg-node.unlocked .rpg-level-tag { color: var(--accent-cyan); }
+    .rpg-skill-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    /* Situational Mini-Simulator */
+    .sim-card { max-width: 780px; margin: 0 auto; }
+    .sim-progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 14px 0 22px;
+      overflow: hidden;
+    }
+    .sim-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+      border-radius: 99px;
+      transition: width 240ms var(--ease-out);
+    }
+    .sim-options {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .sim-opt-btn {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out);
+    }
+    .sim-opt-btn:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 245, 212, 0.07);
+    }
+
+    /* 2035 Holographic Career Passport */
+    .passport-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .passport-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 28px;
+      background: linear-gradient(135deg, #0c1428 0%, #111b36 48%, #091324 100%);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .passport-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 180deg at 50% 50%,
+        rgba(0, 245, 212, 0.14) 0deg,
+        rgba(139, 92, 246, 0.18) 120deg,
+        rgba(245, 158, 11, 0.12) 240deg,
+        rgba(0, 245, 212, 0.14) 360deg);
+      animation: holoSpin 18s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes holoSpin {
+      to { transform: rotate(360deg); }
+    }
+    .passport-inner { position: relative; z-index: 1; }
+    .passport-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 20px;
+    }
+    .passport-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .passport-field-label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 3px; }
+    .passport-field-val {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .passport-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Personal Cabinet */
+    .cabinet-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .checklist-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.025);
+      cursor: pointer;
+    }
+    .checklist-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+    .checklist-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0b1224;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .icon-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .schedule-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+    }
+    .schedule-time {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--accent-cyan);
+      font-variant-numeric: tabular-nums;
+    }
+    .day-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 120;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      background: #0f172a;
+      border: 1px solid rgba(0, 245, 212, 0.5);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Mandatory Persistent Global Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(8, 13, 27, 0.92);
+      padding: 44px 0 36px;
+      margin-top: 32px;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .footer-contact-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-hairline);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out);
+    }
+    .footer-contact-card:hover {
+      border-color: rgba(0, 245, 212, 0.5);
+      background: rgba(0, 245, 212, 0.06);
+    }
+    .footer-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(0, 245, 212, 0.1);
+      color: var(--accent-cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .footer-contact-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .footer-contact-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .nav-links, .nav-controls { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero, .advisor-layout, .roi-grid, .passport-layout, .cabinet-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid, .rpg-nodes { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid, .footer-links-grid { grid-template-columns: repeat(2, 1fr); }
+      .sector-gap-banner { grid-template-columns: 1fr; }
+      .gap-multiplier { text-align: left; }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 16px; }
+      .navbar { min-height: 60px; }
+      main { padding: 24px 0 44px; }
+      .glass-panel { padding: 20px 16px; }
+      .kpi-grid, .cards-grid, .rpg-nodes, .footer-links-grid, .check-grid,
+      .skill-gap-grid, .myth-row, .roi-kpis, .day-metrics, .passport-grid,
+      .profile-stats, .compare-selects {
+        grid-template-columns: 1fr;
+      }
+      .myth-col { padding-right: 0; padding-bottom: 14px; border-right: 0; border-bottom: 1px solid var(--border-hairline); }
+      .compare-row { grid-template-columns: 1fr; gap: 6px; }
+      .compare-side-a, .compare-side-b, .compare-metric-name { text-align: left; }
+      .compare-side-a .compare-bar-wrap { justify-content: flex-start; }
+    }
+
+    /* Print CSS: Only print the 2035 Holographic Career Passport cleanly */
+    @media print {
+      body {
+        background: #060913 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .site-header, .site-footer, .ambient-canvas, .toast, .modal-backdrop,
+      .view:not(#view-lab), .lab-tabs, .lab-panel:not(#lab-passport),
+      .passport-controls, .section-head {
+        display: none !important;
+      }
+      main, .container, #view-lab, #lab-passport, .passport-layout {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      .passport-card {
+        max-width: 640px;
+        margin: 24px auto !important;
+        box-shadow: none !important;
+        border: 2px solid #00f5d4 !important;
+        page-break-inside: avoid;
+      }
+      .passport-card::before { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Sticky Futuristic Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <button type="button" class="brand" data-view="market" aria-label="FUTUREPATH 2035 bosh sahifasi">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <span>FUTUREPATH <span class="brand-year">2035</span></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Asosiy bo‘limlar">
+        <button type="button" class="nav-link" data-view="market" aria-current="page">Bozor Tahlili</button>
+        <button type="button" class="nav-link" data-view="sectors">Sohalar</button>
+        <button type="button" class="nav-link" data-view="advisor">Maslahatchi</button>
+        <button type="button" class="nav-link" data-view="lab">Laboratoriya</button>
+        <button type="button" class="nav-link" data-view="cabinet">Shaxsiy Kabinet</button>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="market-toggle" role="group" aria-label="Bozor tanlovi">
+          <button type="button" class="market-btn" data-market="uz" aria-pressed="true">O‘zbekiston (UZS/USD)</button>
+          <button type="button" class="market-btn" data-market="global" aria-pressed="false">Global (USD)</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm user-nav-btn" id="nav-auth-btn">Kirish / Ro‘yxat</button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menyuni ochish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <button type="button" class="nav-link" data-view="market" aria-current="page">Bozor Tahlili</button>
+        <button type="button" class="nav-link" data-view="sectors">Sohalar</button>
+        <button type="button" class="nav-link" data-view="advisor">Maslahatchi</button>
+        <button type="button" class="nav-link" data-view="lab">Laboratoriya</button>
+        <button type="button" class="nav-link" data-view="cabinet">Shaxsiy Kabinet</button>
+      </div>
+      <div class="mobile-drawer-actions">
+        <div class="market-toggle" role="group" aria-label="Mobil bozor tanlovi">
+          <button type="button" class="market-btn" data-market="uz" aria-pressed="true">O‘zbekiston</button>
+          <button type="button" class="market-btn" data-market="global" aria-pressed="false">Global USD</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="mobile-auth-btn">Kirish / Ro‘yxat</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ============================================================
+         VIEW 1: BOZOR TAHLILI (HERO + MODULE B: 2018 -> 2026 -> 2035)
+         ============================================================ -->
+    <section id="view-market" class="view active" aria-labelledby="hero-heading">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-kicker" id="hero-market-label">O‘zbekiston Bozori · 2018–2035 Daromad va AI Xavf Tahlili</span>
+          <h1 id="hero-heading">2035-yilning eng daromadli kasblarini aniq raqamlar bilan rejalashtiring</h1>
+          <p class="hero-lead">24 ta real va kelajak kasblarining 2018, 2026 va 2035-yillardagi maosh evolyutsiyasi, sun’iy intellekt avtomatlashtirish xavfi hamda shaxsiy o‘sish yo‘l xaritasi bir platformada.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-view="advisor">Aqlli Karyera Maslahatchisi</button>
+            <button type="button" class="btn btn-secondary" data-view="sectors">Sohalar ichidagi farqni ko‘rish</button>
+          </div>
+        </div>
+
+        <aside class="glass-panel hero-spotlight" aria-label="Tez o‘sayotgan kasblar reytingi">
+          <div>
+            <h3>2035-yilning eng yuqori daromadli 4 kasbi</h3>
+            <p class="muted" id="spotlight-sub">Joriy tanlangan bozor bo‘yicha oylik prognoz</p>
+          </div>
+          <div class="spotlight-rows" id="hero-spotlight-rows"></div>
+        </aside>
+      </div>
+
+      <!-- 4-Column KPI Strip -->
+      <div class="kpi-grid" id="market-kpis" aria-label="Bozor ko‘rsatkichlari"></div>
+
+      <!-- Module B: Massive Salary Evolution Table -->
+      <div class="section-head">
+        <div>
+          <h2>Maosh Evolyutsiyasi va AI Xavf Indeksi (2018 → 2026 → 2035)</h2>
+          <p>Har bir kasbning tarixiy, joriy va 2035-yilgi prognoz oylik daromadini hamda sun’iy intellekt egallash ehtimolini solishtiring.</p>
+        </div>
+        <div class="muted" id="timeline-count-label">24 ta kasb ko‘rsatilmoqda</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <label for="career-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Kasb qidirish</label>
+          <input type="search" id="career-search" class="input search-input" placeholder="Kasb nomi yoki soha bo‘yicha qidirish..." />
+        </div>
+
+        <div class="segmented" role="group" aria-label="Kasblarni saralash filtri">
+          <button type="button" class="seg-btn" data-filter="all" aria-pressed="true">Barchasi</button>
+          <button type="button" class="seg-btn" data-filter="rising" aria-pressed="false">Keskin o‘sayotganlar</button>
+          <button type="button" class="seg-btn" data-filter="stable" aria-pressed="false">Barqaror</button>
+          <button type="button" class="seg-btn" data-filter="risk" aria-pressed="false">Yo‘qolish xavfidagilar</button>
+        </div>
+
+        <div style="min-width: 195px;">
+          <label for="career-sort" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Tartiblash</label>
+          <select id="career-sort" class="select">
+            <option value="s2035">2035-yil maoshi (yuqoridan)</option>
+            <option value="growth">O‘sish foizi (yuqoridan)</option>
+            <option value="riskDesc">AI xavfi (yuqoridan)</option>
+            <option value="riskAsc">AI xavfi (pastdan)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kasb va Soha</th>
+              <th class="num-col">2018 (Oldingi)</th>
+              <th class="num-col">2026 (Hozirgi)</th>
+              <th class="num-col">2035 (Prognoz)</th>
+              <th>Vizual Dinamika</th>
+              <th class="num-col">O‘sish (18→35)</th>
+              <th>AI Xavf Indeksi</th>
+              <th class="num-col">Tafsilot</th>
+            </tr>
+          </thead>
+          <tbody id="timeline-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: SOHALAR (MODULE C: 5 SECTORS + COMPARE MODE)
+         ============================================================ -->
+    <section id="view-sectors" class="view" aria-labelledby="sectors-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="sectors-heading">Soha ichida kim eng ko‘p topadi?</h2>
+          <p>Bir xil soha ichida oddiy mutaxassis va 2035-yil talabidagi yuqori malakali ekspert o‘rtasidagi ulkan daromad farqini o‘rganing.</p>
+        </div>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Sohalar bo‘yicha tanlov" id="sector-tabs" style="margin-bottom: 22px;">
+        <button type="button" class="seg-btn" role="tab" data-sector="it" aria-selected="true">IT va Dasturlash</button>
+        <button type="button" class="seg-btn" role="tab" data-sector="med" aria-selected="false">Tibbiyot</button>
+        <button type="button" class="seg-btn" role="tab" data-sector="edu" aria-selected="false">Ta’lim</button>
+        <button type="button" class="seg-btn" role="tab" data-sector="eng" aria-selected="false">Muhandislik va Kosmos</button>
+        <button type="button" class="seg-btn" role="tab" data-sector="biz" aria-selected="false">Biznes, Moliya va Media</button>
+      </div>
+
+      <div class="glass-panel sector-gap-banner" id="sector-gap-banner"></div>
+      <div class="cards-grid" id="sector-cards-grid"></div>
+
+      <!-- Kasb vs Kasb Compare Mode -->
+      <div class="glass-panel" id="compare-section">
+        <div class="section-head" style="margin-bottom: 18px;">
+          <div>
+            <h2>Kasb vs Kasb — Yonma-yon Taqqoslash</h2>
+            <p>Istalgan ikki kasbni tanlab maosh evolyutsiyasi, o‘qish muddati, AI xavfi, stress va talab bo‘yicha solishtiring.</p>
+          </div>
+        </div>
+
+        <div class="compare-selects">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="compare-a" class="field-label">1-kasb (Electric Cyan)</label>
+            <select id="compare-a" class="select"></select>
+          </div>
+          <div class="vs-label">VS</div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="compare-b" class="field-label">2-kasb (Cyber Violet)</label>
+            <select id="compare-b" class="select"></select>
+          </div>
+        </div>
+
+        <div class="compare-rows" id="compare-results"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: AQLLI KARYERA MASLAHATCHISI (MODULE D)
+         ============================================================ -->
+    <section id="view-advisor" class="view" aria-labelledby="advisor-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="advisor-heading">Aqlli Karyera Maslahatchisi</h2>
+          <p>Qiziqishlaringiz, hozirgi ko‘nikmalaringiz va maqsad daromadingizni kiriting — tahlil algoritmi sizga eng mos TOP-3 kelajak kasbini va bilimlar bo‘shlig‘ini hisoblab beradi.</p>
+        </div>
+      </div>
+
+      <div class="advisor-layout">
+        <form class="glass-panel" id="advisor-form" novalidate>
+          <div class="step-block">
+            <div class="step-title">1-qadam: Qiziqishlaringizni tanlang</div>
+            <div class="check-grid" id="advisor-interests">
+              <label class="check-option"><input type="checkbox" name="interest" value="Dasturlash & AI" checked /><span>Dasturlash &amp; AI</span></label>
+              <label class="check-option"><input type="checkbox" name="interest" value="Tibbiyot & Biologiya" /><span>Tibbiyot &amp; Biologiya</span></label>
+              <label class="check-option"><input type="checkbox" name="interest" value="Dizayn & 3D" /><span>Dizayn &amp; 3D</span></label>
+              <label class="check-option"><input type="checkbox" name="interest" value="Moliya & Tahlil" /><span>Moliya &amp; Tahlil</span></label>
+              <label class="check-option"><input type="checkbox" name="interest" value="Ta’lim & Muloqot" /><span>Ta’lim &amp; Muloqot</span></label>
+              <label class="check-option"><input type="checkbox" name="interest" value="Muhandislik & Kosmos" /><span>Muhandislik &amp; Kosmos</span></label>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-title">2-qadam: Hozirgi ko‘nikmalaringiz</div>
+            <div class="check-grid" id="advisor-skills">
+              <label class="check-option"><input type="checkbox" name="skill" value="Kompyuter savodxonligi" checked /><span>Kompyuter savodxonligi</span></label>
+              <label class="check-option"><input type="checkbox" name="skill" value="HTML/CSS" /><span>HTML / CSS</span></label>
+              <label class="check-option"><input type="checkbox" name="skill" value="Python" /><span>Python</span></label>
+              <label class="check-option"><input type="checkbox" name="skill" value="Ingliz tili" checked /><span>Ingliz tili</span></label>
+              <label class="check-option"><input type="checkbox" name="skill" value="Matematika" /><span>Matematika</span></label>
+              <label class="check-option"><input type="checkbox" name="skill" value="Dizayn/Grafika" /><span>Dizayn / Grafika</span></label>
+              <label class="check-option"><input type="checkbox" name="skill" value="Muloqot" /><span>Muloqot va taqdimot</span></label>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-title">3-qadam: Istalgan oylik daromad</div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+              <label for="advisor-salary" class="muted">Maqsad oylik maosh:</label>
+              <strong class="num" id="advisor-salary-val" style="font-size:1.25rem;color:var(--accent-cyan);"></strong>
+            </div>
+            <input type="range" id="advisor-salary" class="range-slider" min="500" max="9000" step="250" value="3500" />
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-top:4px;">
+              <span id="advisor-salary-min">$500</span>
+              <span id="advisor-salary-max">$9,000</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Tahlil qilish va TOP-3 natijani ko‘rish</button>
+          <div class="form-error" id="advisor-error" role="alert"></div>
+        </form>
+
+        <div class="glass-panel" id="advisor-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 4: LABORATORIYA (MODULE E: 5 INTERACTIVE LAB TOOLS)
+         ============================================================ -->
+    <section id="view-lab" class="view" aria-labelledby="lab-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="lab-heading">Kelajak Laboratoriyasi</h2>
+          <p>O‘qish ROI kalkulyatori, bozor afsonalari tahlili, RPG karyera daraxti, xarakter mini-simulyatori va 2035 Karyera Pasporti generatori.</p>
+        </div>
+      </div>
+
+      <div class="segmented lab-tabs" role="tablist" aria-label="Laboratoriya vositalari">
+        <button type="button" class="seg-btn" role="tab" data-lab="roi" aria-selected="true">ROI Kalkulyator</button>
+        <button type="button" class="seg-btn" role="tab" data-lab="myths" aria-selected="false">Afsona vs Haqiqat</button>
+        <button type="button" class="seg-btn" role="tab" data-lab="rpg" aria-selected="false">RPG Karyera Daraxti</button>
+        <button type="button" class="seg-btn" role="tab" data-lab="sim" aria-selected="false">Xarakter Simulyatori</button>
+        <button type="button" class="seg-btn" role="tab" data-lab="passport" aria-selected="false">2035 Karyera Pasporti</button>
+      </div>
+
+      <!-- LAB 1: ROI Calculator -->
+      <div id="lab-roi" class="lab-panel active">
+        <div class="roi-grid">
+          <div class="glass-panel">
+            <h3 style="margin-bottom: 16px;">Ta’lim xarajatini oqlash hisoblagichi</h3>
+            <div class="field-group">
+              <label for="roi-career" class="field-label">Tanlangan kasb</label>
+              <select id="roi-career" class="select"></select>
+            </div>
+            <div class="field-group">
+              <label for="roi-cost" class="field-label" id="roi-cost-label">Kurs / universitet umumiy xarajati (USD)</label>
+              <input type="number" id="roi-cost" class="input num" min="0" max="250000" step="100" value="2400" />
+              <span class="muted num" id="roi-cost-hint"></span>
+            </div>
+            <div class="field-group">
+              <label for="roi-months" class="field-label">O‘qish davomiyligi (oy)</label>
+              <input type="number" id="roi-months" class="input num" min="1" max="96" step="1" value="12" />
+            </div>
+            <p class="muted">Hisob-kitob joriy bozor (O‘zbekiston / Global) bo‘yicha Junior boshlang‘ich maoshi va 5 yillik o‘sish dinamikasiga asoslanadi.</p>
+          </div>
+
+          <div class="glass-panel" id="roi-results"></div>
+        </div>
+      </div>
+
+      <!-- LAB 2: Myths vs Reality -->
+      <div id="lab-myths" class="lab-panel">
+        <div class="myths-grid" id="myths-container"></div>
+      </div>
+
+      <!-- LAB 3: Interactive RPG Skill-Tree -->
+      <div id="lab-rpg" class="lab-panel">
+        <div class="glass-panel">
+          <div class="rpg-meter-head">
+            <div>
+              <h3>Interactive RPG Karyera Daraxti</h3>
+              <p class="muted" style="margin-top:4px;">Bosqichlarni bosib oching — har bir daraja prognoz daromadingizni real vaqtda oshiradi va profilingizda saqlanadi.</p>
+              <div style="margin-top:12px;max-width:340px;">
+                <label for="rpg-career-select" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">RPG kasb tanlash</label>
+                <select id="rpg-career-select" class="select"></select>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="muted">Joriy prognoz oylik daromad</div>
+              <div class="rpg-salary-display num" id="rpg-salary-meter"></div>
+              <div class="muted" id="rpg-level-status"></div>
+            </div>
+          </div>
+
+          <div class="rpg-nodes" id="rpg-nodes"></div>
+        </div>
+      </div>
+
+      <!-- LAB 4: Situational Mini-Simulator -->
+      <div id="lab-sim" class="lab-panel">
+        <div class="glass-panel sim-card" id="sim-container"></div>
+      </div>
+
+      <!-- LAB 5: 2035 Holographic Career Passport -->
+      <div id="lab-passport" class="lab-panel">
+        <div class="passport-layout">
+          <div class="glass-panel passport-controls">
+            <h3 style="margin-bottom: 14px;">2035 Karyera Pasporti Sozlamalari</h3>
+            <p class="muted" style="margin-bottom:18px;">Pasport ma’lumotlari Shaxsiy Kabinet, RPG daraxti va Xarakter Simulyatori natijalari bilan avtomatik sinxronlanadi.</p>
+            <div class="field-group">
+              <label for="passport-name-input" class="field-label">Pasport egasi ismi-familiyasi</label>
+              <input type="text" id="passport-name-input" class="input" placeholder="Masalan: Azizbek Karimov" />
+            </div>
+            <div class="field-group">
+              <label for="passport-career-select" class="field-label">Kelajak kasbi</label>
+              <select id="passport-career-select" class="select"></select>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+              <button type="button" class="btn btn-primary" id="print-passport-btn">Pasportni Chop Etish / PDF Saqlash</button>
+              <button type="button" class="btn btn-secondary" data-view="cabinet">Shaxsiy Kabinetga o‘tish</button>
+            </div>
+          </div>
+
+          <div id="passport-preview-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 5: SHAXSIY KABINET (MODULE A: PERSISTENT AUTH & CHECKLIST)
+         ============================================================ -->
+    <section id="view-cabinet" class="view" aria-labelledby="cabinet-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="cabinet-heading">Shaxsiy Kabinet</h2>
+          <p>Profilingiz, maqsad kasbingiz, 0% → 100% ko‘nikmalar ro‘yxati va xarakter nishoningiz brauzer xotirasida doimiy saqlanadi.</p>
+        </div>
+      </div>
+      <div id="cabinet-content"></div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       MANDATORY PERSISTENT GLOBAL FOOTER (VISIBLE ON EVERY VIEW)
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h3 style="font-size:1.2rem;margin-bottom:4px;">Muallif bilan bog‘lanish va Foydali resurslar</h3>
+          <p class="muted">Savollar, hamkorlik, kompyuter bo‘yicha texnik yordam va foydali raqamli darslar uchun rasmiy kanallar.</p>
+        </div>
+        <div class="meta-row">
+          <span>FUTUREPATH 2035</span>
+          <span class="meta-sep">·</span>
+          <span>O‘zbekiston &amp; Global Bozor Tahlili</span>
+        </div>
+      </div>
+
+      <div class="footer-links-grid">
+        <a class="footer-contact-card" href="https://t.me/nusratbek123" target="_blank" rel="noopener noreferrer">
+          <span class="footer-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </span>
+          <span>
+            <span class="footer-contact-label">Telegram (Shaxsiy)</span>
+            <span class="footer-contact-val">@nusratbek123</span>
+          </span>
+        </a>
+
+        <a class="footer-contact-card" href="https://t.me/nusratbeksoft" target="_blank" rel="noopener noreferrer">
+          <span class="footer-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          <span>
+            <span class="footer-contact-label">Kompyuter uchun yordam (Telegram guruh)</span>
+            <span class="footer-contact-val">@nusratbeksoft</span>
+          </span>
+        </a>
+
+        <a class="footer-contact-card" href="https://instagram.com/nusratbek_digital" target="_blank" rel="noopener noreferrer">
+          <span class="footer-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          <span>
+            <span class="footer-contact-label">Instagram</span>
+            <span class="footer-contact-val">@nusratbek_digital</span>
+          </span>
+        </a>
+
+        <a class="footer-contact-card" href="https://youtube.com/@nusratbek_digital" target="_blank" rel="noopener noreferrer">
+          <span class="footer-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </span>
+          <span>
+            <span class="footer-contact-label">YouTube</span>
+            <span class="footer-contact-val">@nusratbek_digital</span>
+          </span>
+        </a>
+
+        <a class="footer-contact-card" href="tel:+998914904419">
+          <span class="footer-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span>
+            <span class="footer-contact-label">Telefon raqam</span>
+            <span class="footer-contact-val num">+998 91 490 44 19</span>
+          </span>
+        </a>
+
+        <a class="footer-contact-card" href="mailto:badridinovnusratbek82@gmail.com">
+          <span class="footer-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          <span>
+            <span class="footer-contact-label">Elektron pochta</span>
+            <span class="footer-contact-val">badridinovnusratbek82@gmail.com</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 FuturePath 2035 — Badridinov Nusratbek tomonidan yaratilgan</span>
+        <span>Barcha ma’lumotlar 2018–2035 bozor tadqiqotlari asosida tuzilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth / Profile Modal -->
+  <div class="modal-backdrop" id="modal-auth" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="auth-modal-title">Shaxsiy Profil Yaratish</h3>
+          <p class="muted" style="margin-top:4px;">Ma’lumotlaringiz faqat ushbu qurilmadagi brauzer xotirasida (localStorage) xavfsiz saqlanadi.</p>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="modal-auth" aria-label="Oyna yopish">✕</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="field-group">
+          <label for="auth-name" class="field-label">To‘liq ism-familiya</label>
+          <input type="text" id="auth-name" class="input" required placeholder="Masalan: Jasur Toshmatov" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="field-group">
+            <label for="auth-age" class="field-label">Yoshingiz</label>
+            <input type="number" id="auth-age" class="input num" required min="12" max="75" placeholder="20" />
+          </div>
+          <div class="field-group">
+            <label for="auth-status" class="field-label">Hozirgi holatingiz</label>
+            <select id="auth-status" class="select">
+              <option value="Maktab o‘quvchisi">Maktab o‘quvchisi</option>
+              <option value="Talaba" selected>Talaba</option>
+              <option value="Mutaxassis">Mutaxassis</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="field-group">
+            <label for="auth-current-income" class="field-label">Hozirgi oylik daromad (USD)</label>
+            <input type="number" id="auth-current-income" class="input num" min="0" max="100000" step="50" value="300" />
+            <span class="muted">UZS ga avtomatik hisoblanadi</span>
+          </div>
+          <div class="field-group">
+            <label for="auth-goal-income" class="field-label">Maqsad oylik daromad (USD)</label>
+            <input type="number" id="auth-goal-income" class="input num" min="100" max="200000" step="100" value="4000" />
+            <span class="muted">UZS ga avtomatik hisoblanadi</span>
+          </div>
+        </div>
+        <div class="form-error" id="auth-error" role="alert"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-auth">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary" id="auth-submit-btn">Saqlash va Kirish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Day in the Life Modal -->
+  <div class="modal-backdrop" id="modal-day" role="dialog" aria-modal="true" aria-labelledby="day-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="day-modal-title">1 Kunlik Ish Tartibi</h3>
+          <p class="muted" id="day-modal-sub" style="margin-top:4px;"></p>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="modal-day" aria-label="Oyna yopish">✕</button>
+      </div>
+      <div id="day-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script id="fp-engine">
+    (function (root) {
+      'use strict';
+
+      const UZS_PER_USD = 12800;
+
+      const SECTORS = {
+        it: { id: 'it', name: 'IT va Dasturlash', desc: 'Oddiy sayt yasashdan tortib AI, Kiberxavfsizlik, Cloud va Kvant dasturlashgacha.' },
+        med: { id: 'med', name: 'Tibbiyot', desc: 'An’anaviy amaliyotdan Neyroxirurgiya, Genetika va Tibbiy Robototexnikagacha.' },
+        edu: { id: 'edu', name: 'Ta’lim', desc: 'Klassik maktab darslaridan global IELTS/SAT, IT mentorlik va EdTech platformalarigacha.' },
+        eng: { id: 'eng', name: 'Muhandislik va Kosmos', desc: 'Oddiy texnik xizmatdan Digital Twin, Yashil Energetika va Orbita logistikasigacha.' },
+        biz: { id: 'biz', name: 'Biznes, Moliya va Media', desc: 'Kassir va oddiy hisobchidan FinTech Data, AI Product va 3D/VR dizayngacha.' }
+      };
+
+      const PROFESSIONS = [
+        // 1. IT VA DASTURLASH (5)
+        {
+          id: 'basic-web',
+          title: 'Oddiy veb-sayt yasovchi (Landing/CMS)',
+          sector: 'it',
+          category: 'risk',
+          summary: 'Tayyor shablonlar va no-code konstruktorlar orqali oddiy vizitka saytlar yaratish.',
+          uz: { s2018: 400, s2026: 500, s2035: 290 },
+          global: { s2018: 3800, s2026: 4200, s2035: 2900 },
+          aiRisk: 72,
+          studyMonths: 4,
+          stress: 5,
+          demand: 38,
+          remotePct: 90,
+          screenPct: 92,
+          interests: ['Dasturlash & AI', 'Dizayn & 3D'],
+          baseSkills: ['Kompyuter savodxonligi', 'HTML/CSS', 'Dizayn/Grafika'],
+          roadmapSkills: ['HTML5 va zamonaviy CSS', 'WordPress / Webflow', 'UI komponentlar', 'Asosiy SEO', 'JavaScript asoslari', 'AI sayt generatorlari bilan ishlash'],
+          schedule: [
+            ['09:00 – 10:30', 'Mijoz brifi va tayyor shablon tanlash'],
+            ['10:30 – 13:00', 'Landing sahifa bloklarini yig‘ish va matn joylash'],
+            ['14:00 – 16:30', 'Mobil versiyani moslashtirish va forma ulash'],
+            ['16:30 – 18:00', 'Domen/xosting sozlash va kichik tuzatishlar']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–3 oy', skills: ['HTML/CSS', 'Tayyor shablonlar'] },
+            { level: 2, title: 'Junior', period: '3–9 oy', skills: ['Webflow / CMS', 'Responsive dizayn'] },
+            { level: 3, title: 'Middle', period: '1–2 yil', skills: ['JavaScript', 'Tezlik optimizatsiyasi'] },
+            { level: 4, title: '2035 Ekspert', period: '3+ yil', skills: ['Full-stack o‘tish', 'AI agent integratsiyasi'] }
+          ]
+        },
+        {
+          id: 'ai-ml',
+          title: 'AI / ML Muhandis',
+          sector: 'it',
+          category: 'rising',
+          summary: 'Katta til modellari, kompyuter ko‘rishi va korporativ sun’iy intellekt tizimlarini loyihalash.',
+          uz: { s2018: 1200, s2026: 3800, s2035: 7500 },
+          global: { s2018: 9500, s2026: 16500, s2035: 28000 },
+          aiRisk: 8,
+          studyMonths: 24,
+          stress: 7,
+          demand: 98,
+          remotePct: 88,
+          screenPct: 90,
+          interests: ['Dasturlash & AI', 'Moliya & Tahlil'],
+          baseSkills: ['Python', 'Matematika', 'Ingliz tili', 'Kompyuter savodxonligi'],
+          roadmapSkills: ['Python (NumPy, Pandas)', 'Chiziqli algebra va ehtimollar', 'PyTorch / Deep Learning', 'LLM Fine-tuning va RAG', 'MLOps va GPU optimizatsiya', 'Tizimli arxitektura'],
+          schedule: [
+            ['09:00 – 10:30', 'Model metrikalari va tungi trening natijalarini tekshirish'],
+            ['10:30 – 13:00', 'PyTorch arxitekturasi va dataset sifatini yaxshilash'],
+            ['14:00 – 16:30', 'LLM agentlar va inference tezligini optimallashtirish'],
+            ['16:30 – 18:00', 'Ilmiy maqolalar tahlili va jamoa bilan kod tekshiruvi']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–6 oy', skills: ['Python asoslari', 'Statistika va Matematika'] },
+            { level: 2, title: 'Junior', period: '6–18 oy', skills: ['Scikit-learn', 'PyTorch', 'SQL'] },
+            { level: 3, title: 'Middle', period: '2–4 yil', skills: ['LLM & RAG tizimlar', 'MLOps / Docker'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['Multi-agent AI arxitektura', 'Custom Model Training'] }
+          ]
+        },
+        {
+          id: 'cyber-auditor',
+          title: 'Kiberxavfsizlik Auditori',
+          sector: 'it',
+          category: 'rising',
+          summary: 'Bank, davlat va AI infratuzilmalarini kiberhujumlardan himoya qilish va zaifliklarni aniqlash.',
+          uz: { s2018: 900, s2026: 2900, s2035: 5800 },
+          global: { s2018: 7800, s2026: 13200, s2035: 22500 },
+          aiRisk: 6,
+          studyMonths: 18,
+          stress: 8,
+          demand: 95,
+          remotePct: 78,
+          screenPct: 88,
+          interests: ['Dasturlash & AI', 'Muhandislik & Kosmos'],
+          baseSkills: ['Kompyuter savodxonligi', 'Python', 'Ingliz tili'],
+          roadmapSkills: ['Linux va Tarmoq protokollari', 'OWASP va Pentesting', 'Python / Bash skriptlash', 'Cloud xavfsizlik (Zero Trust)', 'AI xavfsizlik auditi', 'ISO 27001 standartlari'],
+          schedule: [
+            ['09:00 – 10:30', 'SIEM tizimidagi shubhali hodisalar va loglar tahlili'],
+            ['10:30 – 13:00', 'Yangi API va bulutli serverlarda pentest o‘tkazish'],
+            ['14:00 – 16:30', 'Zaifliklarni bartaraf etish bo‘yicha texnik hisobot'],
+            ['16:30 – 18:00', 'Xavfsizlik simulyatsiyasi va dasturchilar bilan muvofiqlashuv']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–6 oy', skills: ['Linux', 'TCP/IP tarmoqlar'] },
+            { level: 2, title: 'Junior', period: '6–18 oy', skills: ['OWASP Top 10', 'SOC Monitoring'] },
+            { level: 3, title: 'Middle', period: '2–4 yil', skills: ['Red Team Pentesting', 'Cloud Security'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['AI Security Governance', 'CISO darajasi'] }
+          ]
+        },
+        {
+          id: 'cloud-devops',
+          title: 'Cloud / DevOps Arxitektor',
+          sector: 'it',
+          category: 'rising',
+          summary: 'Millionlab foydalanuvchiga xizmat ko‘rsatuvchi bulutli serverlar va avtomatlashtirilgan CI/CD tizimlari.',
+          uz: { s2018: 1100, s2026: 3200, s2035: 5600 },
+          global: { s2018: 8800, s2026: 14500, s2035: 21000 },
+          aiRisk: 14,
+          studyMonths: 18,
+          stress: 7,
+          demand: 91,
+          remotePct: 92,
+          screenPct: 90,
+          interests: ['Dasturlash & AI', 'Muhandislik & Kosmos'],
+          baseSkills: ['Kompyuter savodxonligi', 'Python', 'Ingliz tili'],
+          roadmapSkills: ['Linux administratsiya', 'Docker va Kubernetes', 'AWS / GCP / Azure', 'Terraform (IaC)', 'CI/CD va Monitoring', 'Yuqori yuklama arxitekturasi'],
+          schedule: [
+            ['09:00 – 10:30', 'Klaster yuklamasi va bulut xarajatlari monitoringi'],
+            ['10:30 – 13:00', 'Kubernetes va Terraform konfiguratsiyalarini yangilash'],
+            ['14:00 – 16:30', 'Avtomatik deploy quvurlari (CI/CD) tezligini oshirish'],
+            ['16:30 – 18:00', 'Zaxira nusxa va nosozlikka chidamlilik testi']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–6 oy', skills: ['Linux', 'Git', 'Tarmoq asoslari'] },
+            { level: 2, title: 'Junior', period: '6–18 oy', skills: ['Docker', 'CI/CD', 'AWS asoslari'] },
+            { level: 3, title: 'Middle', period: '2–4 yil', skills: ['Kubernetes', 'Terraform', 'Observability'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['Multi-Cloud FinOps', 'AI Infra Arxitektor'] }
+          ]
+        },
+        {
+          id: 'quantum-dev',
+          title: 'Kvant Dasturchi (Quantum Engineer)',
+          sector: 'it',
+          category: 'rising',
+          summary: 'Kriptografiya, farmatsevtika va murakkab optimizatsiya uchun kvant algoritmlar yaratish.',
+          uz: { s2018: 1400, s2026: 4200, s2035: 9200 },
+          global: { s2018: 10500, s2026: 18000, s2035: 34000 },
+          aiRisk: 5,
+          studyMonths: 36,
+          stress: 7,
+          demand: 89,
+          remotePct: 75,
+          screenPct: 86,
+          interests: ['Dasturlash & AI', 'Muhandislik & Kosmos'],
+          baseSkills: ['Matematika', 'Python', 'Ingliz tili'],
+          roadmapSkills: ['Kvant mexanikasi va Chiziqli algebra', 'Python va Qiskit / Cirq', 'Kvant algoritmlar (Shor, Grover)', 'Post-kvant kriptografiya', 'Xatolarni tuzatish kodlari', 'Gibrid AI-Kvant modellari'],
+          schedule: [
+            ['09:00 – 11:00', 'Kvant sxemalarini matematik modellashtirish'],
+            ['11:00 – 13:00', 'Qiskit orqali bulutli kvant protsessorda simulyatsiya'],
+            ['14:00 – 16:30', 'Shovqinni kamaytirish va algoritm aniqligini oshirish'],
+            ['16:30 – 18:00', 'Xalqaro tadqiqot laboratoriyasi bilan sinxronizatsiya']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–12 oy', skills: ['Oliy matematika', 'Python'] },
+            { level: 2, title: 'Junior', period: '1–2 yil', skills: ['Qiskit', 'Kvant darvozalar'] },
+            { level: 3, title: 'Middle', period: '2–4 yil', skills: ['Kvant optimizatsiya', 'Post-kvant himoya'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['Fault-Tolerant Quantum Systems', 'Lead Researcher'] }
+          ]
+        },
+
+        // 2. TIBBIYOT (5)
+        {
+          id: 'general-doctor',
+          title: 'Umumiy amaliyot shifokori',
+          sector: 'med',
+          category: 'stable',
+          summary: 'Birlamchi tashxis qo‘yish, profilaktika va bemorlarni ixtisoslashgan shifokorlarga yo‘naltirish.',
+          uz: { s2018: 280, s2026: 650, s2035: 980 },
+          global: { s2018: 6500, s2026: 8200, s2035: 9800 },
+          aiRisk: 28,
+          studyMonths: 72,
+          stress: 8,
+          demand: 74,
+          remotePct: 18,
+          screenPct: 35,
+          interests: ['Tibbiyot & Biologiya', 'Ta’lim & Muloqot'],
+          baseSkills: ['Muloqot', 'Kompyuter savodxonligi'],
+          roadmapSkills: ['Klinik anatomiya va fiziologiya', 'Birlamchi diagnostika', 'Elektron tibbiy kartalar', 'Teletibbiyot ko‘nikmalari', 'Bemor bilan empatik muloqot', 'AI yordamchi tahlil'],
+          schedule: [
+            ['09:00 – 12:30', 'Poliklinikada bemorlarni qabul qilish va ko‘rik'],
+            ['12:30 – 13:30', 'Tahlil natijalarini tekshirish va retsept yozish'],
+            ['14:30 – 16:30', 'Surunkali bemorlar nazorati va onlayn maslahatlar'],
+            ['16:30 – 18:00', 'Tibbiy hujjatlar va hisobotlarni rasmiylashtirish']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–3 yil', skills: ['Biologiya', 'Tibbiyot bakalavr'] },
+            { level: 2, title: 'Junior', period: '4–6 yil', skills: ['Amaliyot', 'Birlamchi tashxis'] },
+            { level: 3, title: 'Middle', period: '7–9 yil', skills: ['Teletibbiyot', 'Klinik protokollar'] },
+            { level: 4, title: '2035 Ekspert', period: '10+ yil', skills: ['Xususiy oilaviy klinika rahbari', 'AI-assisted profilaktika'] }
+          ]
+        },
+        {
+          id: 'neurosurgeon',
+          title: 'Neyroxirurg',
+          sector: 'med',
+          category: 'rising',
+          summary: 'Bosh miya va orqa miya bo‘yicha yuqori aniqlikdagi mikrojarrohlik va robotlashtirilgan amaliyotlar.',
+          uz: { s2018: 1100, s2026: 3600, s2035: 6800 },
+          global: { s2018: 22000, s2026: 34000, s2035: 48000 },
+          aiRisk: 10,
+          studyMonths: 108,
+          stress: 10,
+          demand: 94,
+          remotePct: 5,
+          screenPct: 28,
+          interests: ['Tibbiyot & Biologiya', 'Muhandislik & Kosmos'],
+          baseSkills: ['Ingliz tili', 'Matematika', 'Muloqot'],
+          roadmapSkills: ['Neyroanatomiya chuqur kursi', 'MRT va 3D neyronavigatsiya', 'Mikrojarrohlik texnikasi', 'Robot-yordamchi jarrohlik', 'Klinik tadqiqotlar (Ingliz tili)', 'Inqirozda tezkor qaror'],
+          schedule: [
+            ['09:00 – 10:00', 'MRT tasvirlar bo‘yicha operatsiya oldi 3D rejalashtirish'],
+            ['10:00 – 14:30', 'Mikroskop va neyronavigatsiya ostida jarrohlik amaliyoti'],
+            ['15:00 – 16:30', 'Reanimatsiya va operatsiyadan keyingi bemorlar ko‘rigi'],
+            ['16:30 – 18:00', 'Konsilium va bemor yaqinlari bilan uchrashuv']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '1–4 yil', skills: ['Tibbiyot instituti', 'Neyroanatomiya'] },
+            { level: 2, title: 'Junior', period: '5–8 yil', skills: ['Rezidentura', 'Assistentlik'] },
+            { level: 3, title: 'Middle', period: '9–12 yil', skills: ['Mustaqil operatsiyalar', '3D Navigatsiya'] },
+            { level: 4, title: '2035 Ekspert', period: '13+ yil', skills: ['Neyro-interfeys jarrohligi', 'Xalqaro markaz bosh jarrohi'] }
+          ]
+        },
+        {
+          id: 'genetic-diagnost',
+          title: 'Genetik-Diagnost (Bioinformatik)',
+          sector: 'med',
+          category: 'rising',
+          summary: 'DNK tahlili orqali kasalliklarni 10 yil oldin aniqlash va shaxsiy davolash protokolini tuzish.',
+          uz: { s2018: 750, s2026: 2400, s2035: 5400 },
+          global: { s2018: 9200, s2026: 15500, s2035: 26500 },
+          aiRisk: 12,
+          studyMonths: 48,
+          stress: 6,
+          demand: 93,
+          remotePct: 55,
+          screenPct: 78,
+          interests: ['Tibbiyot & Biologiya', 'Dasturlash & AI'],
+          baseSkills: ['Python', 'Ingliz tili', 'Matematika'],
+          roadmapSkills: ['Molekulyar biologiya va Genetika', 'Python / R bioinformatika', 'NGS sekvenirlash tahlili', 'CRISPR va shaxsiy tibbiyot', 'Klinik genetik maslahat', 'Biostatistika'],
+          schedule: [
+            ['09:00 – 11:00', 'Genom sekvenirlash natijalarini Python skriptlar bilan tahlil qilish'],
+            ['11:00 – 13:00', 'Irsiy mutatsiyalarni xalqaro bazalar bilan solishtirish'],
+            ['14:00 – 16:30', 'Onkolog va terapevtlar uchun shaxsiy dori tavsiyanomasi'],
+            ['16:30 – 18:00', 'Bemorlar bilan genetik xavf bo‘yicha maslahat']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–1 yil', skills: ['Genetika asoslari', 'Python'] },
+            { level: 2, title: 'Junior', period: '1–2 yil', skills: ['NGS ma’lumotlar', 'Biostatistika'] },
+            { level: 3, title: 'Middle', period: '3–4 yil', skills: ['Klinik genomika', 'AI biomarkerlar'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['Longevity & Gen terapiyasi arxitektori'] }
+          ]
+        },
+        {
+          id: 'med-robotics',
+          title: 'Tibbiy Robototexnika Muhandisi',
+          sector: 'med',
+          category: 'rising',
+          summary: 'Jarrohlik robotlari, bionik protezlar va avtomatlashtirilgan diagnostika qurilmalarini yaratish.',
+          uz: { s2018: 850, s2026: 2800, s2035: 6100 },
+          global: { s2018: 8400, s2026: 14200, s2035: 25000 },
+          aiRisk: 9,
+          studyMonths: 42,
+          stress: 7,
+          demand: 92,
+          remotePct: 32,
+          screenPct: 70,
+          interests: ['Tibbiyot & Biologiya', 'Muhandislik & Kosmos', 'Dasturlash & AI'],
+          baseSkills: ['Matematika', 'Python', 'Ingliz tili'],
+          roadmapSkills: ['Mexatronika va Sensorlar', 'C++ / ROS2 robototexnika', 'CAD 3D modellashtirish', 'Biomexanika asoslari', 'Tibbiy sertifikatsiya (FDA/ISO)', 'Haptik qayta aloqa tizimlari'],
+          schedule: [
+            ['09:00 – 11:00', 'Bionik manipulyator sensor aniqligini kalibrlash'],
+            ['11:00 – 13:00', 'ROS2 boshqaruv algoritmini laboratoriya stendida sinash'],
+            ['14:00 – 16:30', 'Jarrohlar bilan ergonomika va xavfsizlik talablarini muhokama qilish'],
+            ['16:30 – 18:00', '3D prototip detallarini takomillashtirish']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–1 yil', skills: ['Elektronika', 'C++ / Python'] },
+            { level: 2, title: 'Junior', period: '1–2 yil', skills: ['ROS2', 'CAD modellashtirish'] },
+            { level: 3, title: 'Middle', period: '3–4 yil', skills: ['Tibbiy sensorlar', 'Bionik protezlar'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['Avtonom jarrohlik tizimlari rahbari'] }
+          ]
+        },
+        {
+          id: 'aesthetic-surgeon',
+          title: 'Estetik va Rekonstruktiv Jarroh',
+          sector: 'med',
+          category: 'rising',
+          summary: 'Yuqori talabli estetik jarrohlik, 3D yuz modellashtirish va jarohatlardan keyingi tiklovchi operatsiyalar.',
+          uz: { s2018: 1300, s2026: 4100, s2035: 7200 },
+          global: { s2018: 18500, s2026: 28000, s2035: 39500 },
+          aiRisk: 11,
+          studyMonths: 96,
+          stress: 8,
+          demand: 90,
+          remotePct: 10,
+          screenPct: 26,
+          interests: ['Tibbiyot & Biologiya', 'Dizayn & 3D'],
+          baseSkills: ['Dizayn/Grafika', 'Muloqot', 'Ingliz tili'],
+          roadmapSkills: ['Plastik jarrohlik rezidenturasi', '3D simulyatsiya va estetika', 'Lazer va regenerativ tibbiyot', 'Mikro-chok texnikasi', 'Shaxsiy brend va konsultatsiya', 'Xalqaro xavfsizlik standartlari'],
+          schedule: [
+            ['09:00 – 11:00', 'Yangi mijozlar bilan 3D vizual konsultatsiya'],
+            ['11:00 – 15:00', 'Rejali rekonstruktiv va estetik amaliyotlar'],
+            ['15:30 – 17:00', 'Reabilitatsiya bosqichidagi bemorlarni ko‘rish'],
+            ['17:00 – 18:00', 'Klinika jamoasi bilan ertangi jadval va tahlil']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '1–4 yil', skills: ['Tibbiyot ta’limi', 'Anatomiya'] },
+            { level: 2, title: 'Junior', period: '5–7 yil', skills: ['Umumiy jarrohlik', 'Estetika'] },
+            { level: 3, title: 'Middle', period: '8–10 yil', skills: ['3D Rekonstruksiya', 'Lazer texnologiyalar'] },
+            { level: 4, title: '2035 Ekspert', period: '11+ yil', skills: ['Xususiy estetik klinika asoschisi'] }
+          ]
+        },
+
+        // 3. TA'LIM (4)
+        {
+          id: 'school-teacher',
+          title: 'An’anaviy maktab o‘qituvchisi',
+          sector: 'edu',
+          category: 'stable',
+          summary: 'Maktab dasturi asosida kundalik darslar o‘tish va o‘quvchilar bilimini baholash.',
+          uz: { s2018: 240, s2026: 580, s2035: 820 },
+          global: { s2018: 3600, s2026: 4700, s2035: 5400 },
+          aiRisk: 34,
+          studyMonths: 48,
+          stress: 7,
+          demand: 70,
+          remotePct: 12,
+          screenPct: 30,
+          interests: ['Ta’lim & Muloqot'],
+          baseSkills: ['Muloqot', 'Kompyuter savodxonligi'],
+          roadmapSkills: ['Pedagogika va psixologiya', 'Dars rejalashtirish', 'Interaktiv taqdimotlar', 'AI yordamida test tuzish', 'Sinf boshqaruvi', 'Ota-onalar bilan muloqot'],
+          schedule: [
+            ['09:00 – 13:00', '4–5 soatlik sinf darslarini o‘tish'],
+            ['13:30 – 15:00', 'Nazorat ishlari va daftarlarni tekshirish'],
+            ['15:00 – 16:30', 'Ertangi dars rejalari va ko‘rgazmali materiallar'],
+            ['16:30 – 18:00', 'Qo‘shimcha to‘garak va ota-onalar bilan suhbat']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–1 yil', skills: ['Pedagogika asoslari', 'Dars o‘tish'] },
+            { level: 2, title: 'Junior', period: '1–3 yil', skills: ['Sertifikatlar', 'Raqamli vositalar'] },
+            { level: 3, title: 'Middle', period: '4–6 yil', skills: ['Oliy toifa', 'Metodika muallifi'] },
+            { level: 4, title: '2035 Ekspert', period: '7+ yil', skills: ['Xususiy maktab akademik direktori'] }
+          ]
+        },
+        {
+          id: 'ielts-sat-instructor',
+          title: 'IELTS / SAT Ekspert Instruktor',
+          sector: 'edu',
+          category: 'stable',
+          summary: 'Xalqaro universitetlarga kiruvchi yoshlarni IELTS 8.0+ va SAT 1500+ darajasiga tayyorlash.',
+          uz: { s2018: 600, s2026: 1850, s2035: 2600 },
+          global: { s2018: 4200, s2026: 6800, s2035: 8400 },
+          aiRisk: 24,
+          studyMonths: 14,
+          stress: 6,
+          demand: 82,
+          remotePct: 68,
+          screenPct: 62,
+          interests: ['Ta’lim & Muloqot', 'Moliya & Tahlil'],
+          baseSkills: ['Ingliz tili', 'Muloqot', 'Matematika'],
+          roadmapSkills: ['IELTS 8.5 / SAT 1520+ natija', 'Akademik Writing baholash', 'Intensive dars metodikasi', 'Onlayn guruh boshqaruvi', 'Grant strategiyasi (Admissions)', 'Shaxsiy ta’lim brendi'],
+          schedule: [
+            ['09:00 – 11:30', 'SAT Math va Reading strategiya mashg‘ulotlari'],
+            ['12:00 – 14:00', 'O‘quvchilarning insho (Essay) va Speaking tahlili'],
+            ['15:00 – 17:00', 'IELTS 7.5+ maqsadli guruh bilan jonli trening'],
+            ['17:00 – 18:00', 'Mock test natijalari va individual fikr-mulohaza']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–4 oy', skills: ['IELTS 7.5+', 'Dars rejasi'] },
+            { level: 2, title: 'Junior', period: '4–12 oy', skills: ['Guruh o‘qitish', 'Mock tahlil'] },
+            { level: 3, title: 'Middle', period: '1–3 yil', skills: ['SAT + Admissions', 'Onlayn kurs'] },
+            { level: 4, title: '2035 Ekspert', period: '4+ yil', skills: ['Xalqaro ta’lim akademiyasi hammuallifi'] }
+          ]
+        },
+        {
+          id: 'it-robotics-mentor',
+          title: 'IT va Robototexnika Mentori',
+          sector: 'edu',
+          category: 'rising',
+          summary: 'Yoshlarga Python, AI, Arduino va amaliy muhandislik loyihalarini yaratishni o‘rgatish.',
+          uz: { s2018: 550, s2026: 1900, s2035: 3800 },
+          global: { s2018: 4800, s2026: 8500, s2035: 14200 },
+          aiRisk: 15,
+          studyMonths: 15,
+          stress: 5,
+          demand: 91,
+          remotePct: 60,
+          screenPct: 72,
+          interests: ['Ta’lim & Muloqot', 'Dasturlash & AI', 'Muhandislik & Kosmos'],
+          baseSkills: ['Python', 'Muloqot', 'Kompyuter savodxonligi', 'HTML/CSS'],
+          roadmapSkills: ['Python va Algoritmlar', 'Arduino / Raspberry Pi', 'Loyiha asosida o‘qitish (PBL)', 'Kod tekshiruvi va mentorlik', 'AI vositalari bilan dars', 'Hackathon jamoa tayyorlash'],
+          schedule: [
+            ['09:30 – 11:30', 'Yangi amaliy laboratoriya topshiriqlarini tayyorlash'],
+            ['11:30 – 13:00', 'Talabalarning GitHub loyihalarini ko‘rib chiqish'],
+            ['14:00 – 16:30', 'Robototexnika va AI bo‘yicha jonli workshop'],
+            ['16:30 – 18:00', '1-on-1 karyera maslahati va portfel tahlili']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–4 oy', skills: ['Python', 'Asosiy elektronika'] },
+            { level: 2, title: 'Junior', period: '4–12 oy', skills: ['Assistent mentor', 'O‘quv loyihalar'] },
+            { level: 3, title: 'Middle', period: '1–3 yil', skills: ['Lead Mentor', 'O‘quv dasturi muallifi'] },
+            { level: 4, title: '2035 Ekspert', period: '4+ yil', skills: ['STEM & AI Ta’lim markazi asoschisi'] }
+          ]
+        },
+        {
+          id: 'edtech-creator',
+          title: 'EdTech Onlayn Kurs Muallifi',
+          sector: 'edu',
+          category: 'rising',
+          summary: 'Minglab o‘quvchiga yetib boradigan interaktiv onlayn kurslar, simulyatorlar va ta’lim ekotizimlari.',
+          uz: { s2018: 450, s2026: 2300, s2035: 4900 },
+          global: { s2018: 5000, s2026: 11200, s2035: 19500 },
+          aiRisk: 18,
+          studyMonths: 12,
+          stress: 6,
+          demand: 92,
+          remotePct: 95,
+          screenPct: 84,
+          interests: ['Ta’lim & Muloqot', 'Dizayn & 3D', 'Moliya & Tahlil'],
+          baseSkills: ['Muloqot', 'Dizayn/Grafika', 'Kompyuter savodxonligi', 'Ingliz tili'],
+          roadmapSkills: ['Pedagogik dizayn (Instructional Design)', 'Video ssenariy va taqdimot', 'LMS platformalar', 'AI interaktiv topshiriqlar', 'Ta’lim marketingi va sotuv', 'Hamjamiyat boshqaruvi'],
+          schedule: [
+            ['09:00 – 11:00', 'Yangi modul ssenariysi va vizual slaydlar yaratish'],
+            ['11:00 – 13:30', 'Studiyada sifatli dars yozish va amaliy demo'],
+            ['14:30 – 16:30', 'O‘quvchilar yakunlash ko‘rsatkichi (completion rate) tahlili'],
+            ['16:30 – 18:00', 'YouTube / Telegram hamjamiyat bilan jonli efir']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–3 oy', skills: ['Ssenariy', 'Video montaj asoslari'] },
+            { level: 2, title: 'Junior', period: '3–10 oy', skills: ['Ilk onlayn kurs', 'LMS sozlash'] },
+            { level: 3, title: 'Middle', period: '1–2 yil', skills: ['Avtomatlashtirilgan voronka', 'Hamjamiyat'] },
+            { level: 4, title: '2035 Ekspert', period: '3+ yil', skills: ['Global EdTech platforma egasi'] }
+          ]
+        },
+
+        // 4. MUHANDISLIK VA KOSMOS (4)
+        {
+          id: 'basic-tech',
+          title: 'Oddiy texnik-montajchi',
+          sector: 'eng',
+          category: 'risk',
+          summary: 'Standart uskunalar, kabel tarmoqlari va mexanik qismlarni oddiy qo‘l mehnati bilan yig‘ish.',
+          uz: { s2018: 420, s2026: 540, s2035: 340 },
+          global: { s2018: 3900, s2026: 4400, s2035: 3500 },
+          aiRisk: 64,
+          studyMonths: 6,
+          stress: 6,
+          demand: 46,
+          remotePct: 0,
+          screenPct: 18,
+          interests: ['Muhandislik & Kosmos'],
+          baseSkills: ['Kompyuter savodxonligi'],
+          roadmapSkills: ['Elektrotexnika asoslari', 'Chizmalarni o‘qish', 'O‘lchov asboblari', 'PLC boshqaruvga o‘tish', 'Sanoat xavfsizligi', 'Sensor diagnostikasi'],
+          schedule: [
+            ['09:00 – 11:30', 'Obyektda standart uskunalar va simlarni o‘rnatish'],
+            ['11:30 – 13:00', 'Rejali texnik ko‘rik va nosoz detallarni almashtirish'],
+            ['14:00 – 16:30', 'Mexanik yig‘uv va ulanishlarni tekshirish'],
+            ['16:30 – 18:00', 'Kunlik bajarilgan ishlar jurnalini to‘ldirish']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–4 oy', skills: ['Asboblar', 'Xavfsizlik'] },
+            { level: 2, title: 'Junior', period: '4–12 oy', skills: ['Mustaqil montaj', 'Diagnostika'] },
+            { level: 3, title: 'Middle', period: '1–3 yil', skills: ['Avtomatika va PLC', 'Brigada boshqaruvi'] },
+            { level: 4, title: '2035 Ekspert', period: '4+ yil', skills: ['Aqlli zavod texnik muhandisi'] }
+          ]
+        },
+        {
+          id: 'digital-twin',
+          title: 'Raqamli Egizak (Digital Twin) Arxitektori',
+          sector: 'eng',
+          category: 'rising',
+          summary: 'Zavodlar, aqlli shaharlar va elektr stansiyalarining real vaqtda ishlovchi 3D raqamli nusxasini yaratish.',
+          uz: { s2018: 950, s2026: 3100, s2035: 6700 },
+          global: { s2018: 8200, s2026: 14800, s2035: 26000 },
+          aiRisk: 11,
+          studyMonths: 24,
+          stress: 6,
+          demand: 94,
+          remotePct: 76,
+          screenPct: 86,
+          interests: ['Muhandislik & Kosmos', 'Dizayn & 3D', 'Dasturlash & AI'],
+          baseSkills: ['Matematika', 'Python', 'Dizayn/Grafika', 'Ingliz tili'],
+          roadmapSkills: ['BIM / CAD 3D modellashtirish', 'IoT sensor oqimlari (MQTT)', 'Unreal Engine / Omniverse', 'Python simulyatsiya', 'Bulutli telemetriya', 'Bashoratli texnik xizmat'],
+          schedule: [
+            ['09:00 – 11:00', 'Zavod IoT sensorlaridan kelayotgan real vaqt ma’lumotlarini ulash'],
+            ['11:00 – 13:00', '3D raqamli egizakda issiqlik va yuklama simulyatsiyasi'],
+            ['14:00 – 16:30', 'Nosozliklarni oldindan aytuvchi AI modelni integratsiya qilish'],
+            ['16:30 – 18:00', 'Bosh muhandislar uchun interaktiv 3D hisobot taqdimoti']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–6 oy', skills: ['CAD / 3D asoslari', 'Python'] },
+            { level: 2, title: 'Junior', period: '6–18 oy', skills: ['IoT ma’lumotlar', 'Unreal / Unity'] },
+            { level: 3, title: 'Middle', period: '2–4 yil', skills: ['Real-time simulyatsiya', 'NVIDIA Omniverse'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['Aqlli shahar va zavod bosh arxitektori'] }
+          ]
+        },
+        {
+          id: 'green-energy',
+          title: 'Yashil Energetika Muhandisi',
+          sector: 'eng',
+          category: 'rising',
+          summary: 'Quyosh, shamol, vodorod va aqlli akkumulyator elektr tarmoqlarini loyihalash va optimallashtirish.',
+          uz: { s2018: 650, s2026: 2200, s2035: 4700 },
+          global: { s2018: 6400, s2026: 11400, s2035: 19800 },
+          aiRisk: 13,
+          studyMonths: 36,
+          stress: 6,
+          demand: 95,
+          remotePct: 40,
+          screenPct: 60,
+          interests: ['Muhandislik & Kosmos', 'Moliya & Tahlil'],
+          baseSkills: ['Matematika', 'Ingliz tili', 'Kompyuter savodxonligi'],
+          roadmapSkills: ['Energetika va Elektrotexnika', 'PVsyst / Quyosh stansiya loyihalash', 'Energiya saqlash tizimlari (BESS)', 'Smart Grid va SCADA', 'Vodorod energetikasi asoslari', 'Loyiha iqtisodiyoti (LCOE)'],
+          schedule: [
+            ['09:00 – 11:00', 'Quyosh va shamol generatsiyasi ob-havo prognozini tahlil qilish'],
+            ['11:00 – 13:00', 'BESS akkumulyator stansiyasi quvvat balansini hisoblash'],
+            ['14:00 – 16:30', 'SCADA tizimi va tarmoq integratsiyasi chizmalari'],
+            ['16:30 – 18:00', 'Investorlar uchun energiya samaradorligi hisoboti']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–1 yil', skills: ['Elektrotexnika', 'CAD'] },
+            { level: 2, title: 'Junior', period: '1–2 yil', skills: ['PVsyst', 'Quyosh stansiyalari'] },
+            { level: 3, title: 'Middle', period: '2–4 yil', skills: ['Smart Grid', 'BESS saqlash'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['Mintaqaviy yashil energetika direktori'] }
+          ]
+        },
+        {
+          id: 'orbital-logistics',
+          title: 'Orbita Logisti va Kosmik Tizimlar Muhandisi',
+          sector: 'eng',
+          category: 'rising',
+          summary: 'Past orbita sun’iy yo‘ldoshlari, kosmik yuk tashish marshrutlari va aloqa tarmoqlarini boshqarish.',
+          uz: { s2018: 1100, s2026: 3400, s2035: 7800 },
+          global: { s2018: 9600, s2026: 16200, s2035: 29500 },
+          aiRisk: 7,
+          studyMonths: 48,
+          stress: 8,
+          demand: 90,
+          remotePct: 48,
+          screenPct: 82,
+          interests: ['Muhandislik & Kosmos', 'Dasturlash & AI'],
+          baseSkills: ['Matematika', 'Python', 'Ingliz tili'],
+          roadmapSkills: ['Orbital mexanika va fizika', 'Python / MATLAB simulyatsiya', 'Sun’iy yo‘ldosh aloqasi (LEO)', 'Kosmik chiqindilardan qochish tahlili', 'Tizimlar muhandisligi (Systems Eng)', 'Xalqaro kosmik huquq va standartlar'],
+          schedule: [
+            ['09:00 – 11:00', 'Sun’iy yo‘ldosh guruhlari trayektoriyasi va telemetriyasini tekshirish'],
+            ['11:00 – 13:00', 'Yoqilg‘i sarfini kamaytiruvchi orbita manevrini hisoblash'],
+            ['14:00 – 16:30', 'Yer usti stansiyalari bilan aloqa oynalarini rejalashtirish'],
+            ['16:30 – 18:00', 'Missiya xavfsizligi simulyatsiyasi va hisobot']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–1 yil', skills: ['Fizika & Matematika', 'Python'] },
+            { level: 2, title: 'Junior', period: '1–2 yil', skills: ['MATLAB / STK', 'Telemetriya'] },
+            { level: 3, title: 'Middle', period: '3–4 yil', skills: ['LEO aloqa tarmoqlari', 'Missiya dizayni'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['Orbital Logistika bosh arxitektori'] }
+          ]
+        },
+
+        // 5. BIZNES, MOLIYA VA MEDIA (6)
+        {
+          id: 'basic-accountant',
+          title: 'Oddiy buxgalter / Hisobchi',
+          sector: 'biz',
+          category: 'risk',
+          summary: 'Kundalik schyot-faktura kiritish, standart soliq hisobotlari va qo‘lda jadval yuritish.',
+          uz: { s2018: 480, s2026: 620, s2035: 410 },
+          global: { s2018: 4600, s2026: 5100, s2035: 3200 },
+          aiRisk: 81,
+          studyMonths: 9,
+          stress: 6,
+          demand: 34,
+          remotePct: 55,
+          screenPct: 88,
+          interests: ['Moliya & Tahlil'],
+          baseSkills: ['Kompyuter savodxonligi', 'Matematika'],
+          roadmapSkills: ['1C va elektron hujjat aylanishi', 'Soliq kodeksi asoslari', 'Excel avtomatlashtirish', 'Moliyaviy tahlilga o‘tish', 'Power BI asoslari', 'AI buxgalteriya auditi'],
+          schedule: [
+            ['09:00 – 11:30', 'Bank ko‘chirmalari va elektron fakturalarni kiritish'],
+            ['11:30 – 13:00', 'Ish haqi va soliq hisob-kitoblarini tekshirish'],
+            ['14:00 – 16:30', 'Kontragentlar bilan qoldiqlarni solishtirish'],
+            ['16:30 – 18:00', 'Standart oylik hisobotlarni tizimga yuklash']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–4 oy', skills: ['1C', 'Asosiy hisob'] },
+            { level: 2, title: 'Junior', period: '4–12 oy', skills: ['Soliq hisobotlari', 'Excel'] },
+            { level: 3, title: 'Middle', period: '1–3 yil', skills: ['IFRS / Xalqaro standart', 'Bosh hisobchi'] },
+            { level: 4, title: '2035 Ekspert', period: '4+ yil', skills: ['AI Moliyaviy Nazoratchi (CFO)'] }
+          ]
+        },
+        {
+          id: 'fintech-analyst',
+          title: 'FinTech Data Tahlilchi',
+          sector: 'biz',
+          category: 'rising',
+          summary: 'Raqamli banklar va to‘lov tizimlarida kredit skoring, firibgarlikni aniqlash va daromad prognozlash.',
+          uz: { s2018: 800, s2026: 2600, s2035: 5100 },
+          global: { s2018: 7200, s2026: 12800, s2035: 20500 },
+          aiRisk: 19,
+          studyMonths: 14,
+          stress: 6,
+          demand: 94,
+          remotePct: 84,
+          screenPct: 88,
+          interests: ['Moliya & Tahlil', 'Dasturlash & AI'],
+          baseSkills: ['Matematika', 'Python', 'Ingliz tili', 'Kompyuter savodxonligi'],
+          roadmapSkills: ['SQL (PostgreSQL / BigQuery)', 'Python (Pandas, Scikit-learn)', 'Power BI / Tableau', 'A/B test va Statistika', 'Anti-fraud va Kredit skoring', 'FinTech biznes metrikalari'],
+          schedule: [
+            ['09:00 – 10:30', 'Kecha amalga oshirilgan tranzaksiyalar va anti-fraud ko‘rsatkichlari'],
+            ['10:30 – 13:00', 'SQL va Python orqali mijozlar xulq-atvori segmentatsiyasi'],
+            ['14:00 – 16:30', 'Yangi kredit mahsuloti daromadliligi bo‘yicha dashboard'],
+            ['16:30 – 18:00', 'Mahsulot jamoasiga raqamli tavsiyalar taqdimoti']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–4 oy', skills: ['Excel', 'SQL asoslari'] },
+            { level: 2, title: 'Junior', period: '4–12 oy', skills: ['Python Pandas', 'Power BI'] },
+            { level: 3, title: 'Middle', period: '1–3 yil', skills: ['Kredit skoring', 'A/B eksperimentlar'] },
+            { level: 4, title: '2035 Ekspert', period: '4+ yil', skills: ['Head of FinTech Analytics'] }
+          ]
+        },
+        {
+          id: 'ai-pm',
+          title: 'AI Mahsulot Menejeri (Product Manager)',
+          sector: 'biz',
+          category: 'rising',
+          summary: 'Sun’iy intellekt asosidagi raqamli mahsulotlar strategiyasi, bozor talabi va jamoani boshqarish.',
+          uz: { s2018: 1050, s2026: 3500, s2035: 6900 },
+          global: { s2018: 9400, s2026: 16000, s2035: 26500 },
+          aiRisk: 12,
+          studyMonths: 18,
+          stress: 8,
+          demand: 96,
+          remotePct: 82,
+          screenPct: 76,
+          interests: ['Moliya & Tahlil', 'Dasturlash & AI', 'Ta’lim & Muloqot'],
+          baseSkills: ['Muloqot', 'Ingliz tili', 'Kompyuter savodxonligi'],
+          roadmapSkills: ['Product Discovery va CustDev', 'AI imkoniyatlari va cheklovlari', 'Unit-iqtisodiyot va Metrikalar', 'SQL va Analitika asoslari', 'Roadmap va Agile boshqaruv', 'Go-to-Market strategiyasi'],
+          schedule: [
+            ['09:00 – 10:30', 'Foydalanuvchi metrikalari va AI funksiyalar aniqligini ko‘rish'],
+            ['10:30 – 12:30', 'ML muhandislar va dizaynerlar bilan sprint rejalashtirish'],
+            ['14:00 – 16:00', 'Mijozlar bilan intervyu va yangi gipotezalarni tekshirish'],
+            ['16:00 – 18:00', 'Choraklik daromad strategiyasi va rahbariyat bilan kelishuv']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–6 oy', skills: ['Product asoslari', 'Mijoz tahlili'] },
+            { level: 2, title: 'Junior', period: '6–18 oy', skills: ['Backlog', 'Analitika', 'UX'] },
+            { level: 3, title: 'Middle', period: '2–4 yil', skills: ['AI Product Strategy', 'Unit Economics'] },
+            { level: 4, title: '2035 Ekspert', period: '5+ yil', skills: ['VP of AI Product / CPO'] }
+          ]
+        },
+        {
+          id: 'vr-3d-designer',
+          title: '3D / VR Muhit Dizayneri (Spatial Designer)',
+          sector: 'biz',
+          category: 'rising',
+          summary: 'Virtual haqiqat, aqlli ko‘zoynaklar, o‘yinlar va interaktiv brend makonlari uchun 3D olamlar yaratish.',
+          uz: { s2018: 520, s2026: 2100, s2035: 4600 },
+          global: { s2018: 5400, s2026: 10500, s2035: 18200 },
+          aiRisk: 21,
+          studyMonths: 16,
+          stress: 5,
+          demand: 89,
+          remotePct: 90,
+          screenPct: 92,
+          interests: ['Dizayn & 3D', 'Dasturlash & AI'],
+          baseSkills: ['Dizayn/Grafika', 'Kompyuter savodxonligi', 'Ingliz tili'],
+          roadmapSkills: ['Blender / Cinema 4D', 'Unreal Engine 5 / Spline', 'Spatial UX (VisionOS / VR)', 'Yorug‘lik va Shaderlar', 'AI 3D generatsiya pipeline', 'Interaktiv prototiplash'],
+          schedule: [
+            ['09:30 – 11:30', 'Blender va Unreal Engine’da yangi 3D makon sahnasini qurish'],
+            ['11:30 – 13:00', 'Tekstura, yorug‘lik va real vaqt render tezligini sozlash'],
+            ['14:00 – 16:30', 'VR shlemda foydalanuvchi harakati va qulayligini sinash'],
+            ['16:30 – 18:00', 'Art-direktor va dasturchilar bilan fayllarni optimallashtirish']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–5 oy', skills: ['Blender asoslari', 'Kompozitsiya'] },
+            { level: 2, title: 'Junior', period: '5–14 oy', skills: ['Tekstura', 'Yorug‘lik', '3D animatsiya'] },
+            { level: 3, title: 'Middle', period: '1.5–3 yil', skills: ['Unreal Engine 5', 'Spatial UX'] },
+            { level: 4, title: '2035 Ekspert', period: '4+ yil', skills: ['XR Creative Director'] }
+          ]
+        },
+        {
+          id: 'cashier',
+          title: 'Oddiy kassir / Do‘kon operatori',
+          sector: 'biz',
+          category: 'risk',
+          summary: 'Shtrix-kod skanerlash va standart to‘lov qabul qilish — o‘z-o‘ziga xizmat kassalari sabab tez qisqarmoqda.',
+          uz: { s2018: 260, s2026: 330, s2035: 195 },
+          global: { s2018: 2400, s2026: 2650, s2035: 1450 },
+          aiRisk: 92,
+          studyMonths: 1,
+          stress: 7,
+          demand: 18,
+          remotePct: 0,
+          screenPct: 45,
+          interests: ['Moliya & Tahlil'],
+          baseSkills: ['Kompyuter savodxonligi', 'Muloqot'],
+          roadmapSkills: ['Kassa terminali', 'Tezkor hisob', 'E-commerce boshqaruvga o‘tish', 'CRM va mijozlar analitikasi', 'Raqamli savdo vositalari', 'Ingliz tili asoslari'],
+          schedule: [
+            ['09:00 – 12:30', 'Xaridorlar tovarlarini skanerlash va to‘lov qabul qilish'],
+            ['13:30 – 16:30', 'O‘z-o‘ziga xizmat kassalarida yuzaga kelgan xatolarni hal qilish'],
+            ['16:30 – 17:30', 'Qaytarilgan tovarlar va cheklarni rasmiylashtirish'],
+            ['17:30 – 18:00', 'Kunlik kassa qoldig‘ini yopish va topshirish']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–1 oy', skills: ['POS terminal', 'Mijoz xizmati'] },
+            { level: 2, title: 'Junior', period: '2–6 oy', skills: ['Katta kassir', 'Ombor hisobi'] },
+            { level: 3, title: 'Middle', period: '1–2 yil', skills: ['Do‘kon menejeri', 'CRM'] },
+            { level: 4, title: '2035 Ekspert', period: '3+ yil', skills: ['E-commerce & Retail Operatsiyalar menejeri'] }
+          ]
+        },
+        {
+          id: 'basic-translator',
+          title: 'Oddiy matn tarjimoni',
+          sector: 'biz',
+          category: 'risk',
+          summary: 'Oddiy maqola va hujjatlarni tarjima qilish — neyrotarjima sabab narx va talab keskin tushmoqda.',
+          uz: { s2018: 420, s2026: 480, s2035: 280 },
+          global: { s2018: 3900, s2026: 3600, s2035: 2100 },
+          aiRisk: 78,
+          studyMonths: 24,
+          stress: 5,
+          demand: 29,
+          remotePct: 95,
+          screenPct: 94,
+          interests: ['Ta’lim & Muloqot'],
+          baseSkills: ['Ingliz tili', 'Kompyuter savodxonligi'],
+          roadmapSkills: ['Akademik til bilimi', 'AI Post-editing (MTPE)', 'Lokalizatsiya muhandisligi', 'Yuridik / Tibbiy ixtisoslashuv', 'Sinxron tarjima', 'Prompt va kontent strategiya'],
+          schedule: [
+            ['09:00 – 11:30', 'AI tomonidan tarjima qilingan hujjatlarni tahrirlash'],
+            ['11:30 – 13:00', 'Terminologiya bazasini tekshirish'],
+            ['14:00 – 16:30', 'Mijoz matnlarini madaniy moslashtirish (lokalizatsiya)'],
+            ['16:30 – 18:00', 'Yakuniy korreksiya va buyurtmani topshirish']
+          ],
+          rpg: [
+            { level: 1, title: 'Boshlang‘ich', period: '0–6 oy', skills: ['B2/C1 til', 'Tahrir'] },
+            { level: 2, title: 'Junior', period: '6–18 oy', skills: ['CAT vositalar', 'AI Post-editing'] },
+            { level: 3, title: 'Middle', period: '2–3 yil', skills: ['Sinxron tarjima', 'Soha eksperti'] },
+            { level: 4, title: '2035 Ekspert', period: '4+ yil', skills: ['Global Lokalizatsiya & AI Kontent rahbari'] }
+          ]
+        }
+      ];
+
+      const MYTHS = [
+        {
+          myth: '“3 oylik kursni bitirib, darhol $3,000 maoshli dasturchi bo‘lasiz.”',
+          reality: '2026–2035 bozorida oddiy kod yozishni AI sekundlarda bajaradi. Yuqori daromad faqat tizimli arxitektura, AI integratsiyasi va real loyiha tajribasi (12–24 oy izchil mehnat) bor muhandislarga to‘lanadi.'
+        },
+        {
+          myth: '“Sun’iy intellekt barcha shifokor va o‘qituvchilarni ishsiz qoldiradi.”',
+          reality: 'AI oddiy retsept va test tekshirishni egallaydi, ammo Neyroxirurg (10% xavf), Genetik-Diagnost (12%) va IT Mentor (15%) kabi inson mas’uliyati hamda murakkab texnologiya chorrahasidagi kasblar maoshi 2–3 barobar oshadi.'
+        },
+        {
+          myth: '“Faqat ingliz tilini bilish katta maosh uchun yetarli.”',
+          reality: 'Oddiy matn tarjimonligi 78% avtomatlashtirish xavfi ostida. Ingliz tili endi kasb emas, balki FinTech, AI yoki Tibbiy Robototexnika orqali global bozorga chiqish uchun zarur vositadir.'
+        },
+        {
+          myth: '“Buxgalteriya va kassa ishi eng barqaror va xavfsiz tanlov.”',
+          reality: 'Kassirlikda 92%, oddiy hisobchilikda 81% vazifalar avtomatlashtirilmoqda. Moliyada qolish uchun FinTech Data Tahlilchi (SQL + Python + BI) yo‘nalishiga o‘tish daromadni 5–10 barobar oshiradi.'
+        },
+        {
+          myth: '“Kelajakda universitet diplomi umuman kerak bo‘lmaydi.”',
+          reality: 'IT va EdTech’da portfel ustun, biroq Neyroxirurgiya, Genetika, Kvant hisoblash va Kosmik muhandislikda fundamental fan va akkreditatsiyalangan ta’lim hali ham eng yuqori daromad eshigidir.'
+        },
+        {
+          myth: '“Oddiy veb-sayt va ijtimoiy tarmoq bannerlari doim barqaror daromad beradi.”',
+          reality: 'Shablon saytlar va oddiy grafikani AI vositalari keskin arzonlashtirdi. Kreativ sohada eng katta o‘sish 3D/VR Muhit Dizayneri va AI Mahsulot Menejeri tomon ko‘chmoqda.'
+        }
+      ];
+
+      const SIM_SCENARIOS = [
+        {
+          id: 1,
+          title: 'Inqiroz #1: Muhim taqdimotdan 2 soat oldin AI modeli kutilmagan xato bera boshladi.',
+          prompt: 'Rahbariyat va investorlar 2 soatdan so‘ng jonli demo kutmoqda. Sizning birinchi harakatingiz qanday bo‘ladi?',
+          options: [
+            { text: 'Xato loglari va ma’lumotlar oqimini chuqur tahlil qilib, aniq sababni raqamlar bilan topaman.', trait: 'Tahlilchi' },
+            { text: 'Tizimni tezkor zaxira arxitekturasiga o‘tkazib, barqaror ishlashini tiklayman.', trait: 'Tizim Muhandisi' },
+            { text: 'Demo ssenariysini moslashtirib, mahsulot qiymatini ko‘rsatadigan muqobil vizual namoyish tayyorlayman.', trait: 'Kreativ Ijodkor' },
+            { text: 'Jamoani 3 kichik guruhga bo‘lib, rollarni taqsimlayman va investorlar bilan shaffof aloqa o‘rnataman.', trait: 'Lider' }
+          ]
+        },
+        {
+          id: 2,
+          title: 'Inqiroz #2: Kompaniyangiz daromadi oxirgi 3 oyda 18% ga pasaydi.',
+          prompt: 'Muammoni hal qilish uchun sizga bitta asosiy vazifani tanlash imkoniyati berildi:',
+          options: [
+            { text: 'Mijozlar chiqib ketish (churn) ma’lumotlarini segmentlarga ajratib, asosiy yo‘qotish nuqtasini aniqlash.', trait: 'Tahlilchi' },
+            { text: 'Mahsulotning yangi avlod 3D/interaktiv tajribasini va brend ko‘rinishini tubdan yangilash.', trait: 'Kreativ Ijodkor' },
+            { text: 'Ichki jarayonlarni avtomatlashtirib, operatsion xarajatlarni 30% ga qisqartirish.', trait: 'Tizim Muhandisi' },
+            { text: 'Bozordagi kuchli hamkorlar bilan kelishuv tuzib, jamoani yangi strategik maqsad atrofida birlashtirish.', trait: 'Lider' }
+          ]
+        },
+        {
+          id: 3,
+          title: 'Inqiroz #3: Sizga 2035-yil uchun yangi ta’lim yoki tibbiyot startapi g‘oyasi berildi.',
+          prompt: 'Qaysi bosqich sizga eng katta zavq va energiya beradi?',
+          options: [
+            { text: 'Bozor raqamlari, xavflar va 5 yillik moliyaviy modelni mukammal hisoblab chiqish.', trait: 'Tahlilchi' },
+            { text: 'Murakkab texnik infratuzilma, sensorlar va algoritmlarni noldan barqaror qurish.', trait: 'Tizim Muhandisi' },
+            { text: 'Foydalanuvchini hayratda qoldiradigan dizayn, hikoya va interfeys yaratish.', trait: 'Kreativ Ijodkor' },
+            { text: 'Kuchli mutaxassislarni yig‘ib, mahsulotni birinchi 10 000 mijozga olib chiqish.', trait: 'Lider' }
+          ]
+        },
+        {
+          id: 4,
+          title: 'Inqiroz #4: Jamoada ikki kuchli mutaxassis yechim borasida keskin tortishib qoldi.',
+          prompt: 'Muddat yaqin, qaror bugun qabul qilinishi kerak. Qanday yo‘l tutasiz?',
+          options: [
+            { text: 'Har ikki taklifni aniq KPI va faktlar jadvaliga solib, eng samaralisini tanlayman.', trait: 'Tahlilchi' },
+            { text: 'Ikkala yondashuvning eng kuchli texnik jihatlarini birlashtiruvchi yangi arxitektura taklif qilaman.', trait: 'Tizim Muhandisi' },
+            { text: 'Ikkala tomondan tashqari, muammoni butunlay boshqa burchakdan yechuvchi original g‘oya beraman.', trait: 'Kreativ Ijodkor' },
+            { text: 'Ikkala tomonni tinglab, umumiy maqsadni eslataman va yakuniy mas’uliyatli qarorni qabul qilaman.', trait: 'Lider' }
+          ]
+        }
+      ];
+
+      const MINDSETS = {
+        'Tahlilchi': {
+          title: 'Tahlilchi',
+          desc: 'Siz qarorlarni hissiyot emas, aniq faktlar, statistika va xavf hisob-kitobi asosida qabul qilasiz.',
+          suggested: ['FinTech Data Tahlilchi', 'Genetik-Diagnost (Bioinformatik)', 'Kiberxavfsizlik Auditori']
+        },
+        'Kreativ Ijodkor': {
+          title: 'Kreativ Ijodkor',
+          desc: 'Siz murakkab g‘oyalarni odamlar tushunadigan va hayratlanadigan vizual hamda ta’lim tajribasiga aylantirasiz.',
+          suggested: ['3D / VR Muhit Dizayneri (Spatial Designer)', 'EdTech Onlayn Kurs Muallifi', 'Estetik va Rekonstruktiv Jarroh']
+        },
+        'Tizim Muhandisi': {
+          title: 'Tizim Muhandisi',
+          desc: 'Siz chuqur texnologiya, murakkab algoritmlar va uzoq yillar barqaror ishlovchi tizimlarni yaratishga moyilsiz.',
+          suggested: ['AI / ML Muhandis', 'Raqamli Egizak (Digital Twin) Arxitektori', 'Tibbiy Robototexnika Muhandisi']
+        },
+        'Lider': {
+          title: 'Lider',
+          desc: 'Siz texnologiya va insonlarni yagona biznes natijasi sari yo‘naltira oladigan strategik boshqaruvchisiz.',
+          suggested: ['AI Mahsulot Menejeri (Product Manager)', 'IT va Robototexnika Mentori', 'Yashil Energetika Muhandisi']
+        }
+      };
+
+      function getMarketData(prof, market) {
+        return market === 'global' ? prof.global : prof.uz;
+      }
+
+      function computeGrowthPct(prof, market) {
+        const m = getMarketData(prof, market);
+        if (!m.s2018) return 0;
+        return Math.round(((m.s2035 - m.s2018) / m.s2018) * 100);
+      }
+
+      function formatUSD(amount) {
+        return '$' + Math.round(amount).toLocaleString('en-US');
+      }
+
+      function formatUZS(usdAmount) {
+        const uzs = usdAmount * UZS_PER_USD;
+        if (uzs >= 1000000000) {
+          const mlrd = (uzs / 1000000000).toFixed(2).replace(/\.?0+$/, '');
+          return mlrd + ' mlrd so‘m';
+        }
+        if (uzs >= 1000000) {
+          const mln = (uzs / 1000000).toFixed(1).replace(/\.0$/, '');
+          return mln + ' mln so‘m';
+        }
+        return Math.round(uzs).toLocaleString('en-US') + ' so‘m';
+      }
+
+      function formatSalaryPair(usdAmount, market) {
+        if (market === 'global') {
+          return {
+            primary: formatUSD(usdAmount) + '/oy',
+            secondary: formatUSD(usdAmount * 12) + '/yil'
+          };
+        }
+        return {
+          primary: formatUZS(usdAmount),
+          secondary: formatUSD(usdAmount) + '/oy'
+        };
+      }
+
+      function formatTotalPair(usdAmount, market) {
+        if (market === 'global') {
+          return {
+            primary: formatUSD(usdAmount),
+            secondary: 'jami daromad'
+          };
+        }
+        return {
+          primary: formatUZS(usdAmount),
+          secondary: formatUSD(usdAmount)
+        };
+      }
+
+      function getRiskMeta(aiRisk) {
+        if (aiRisk <= 22) return { label: 'Past xavf', cls: 'risk-low', bg: 'bg-low' };
+        if (aiRisk <= 55) return { label: 'O‘rta xavf', cls: 'risk-mid', bg: 'bg-mid' };
+        return { label: 'Yuqori xavf', cls: 'risk-high', bg: 'bg-high' };
+      }
+
+      function scoreCareers(interests, skills, desiredSalaryUsd, market) {
+        const interestSet = new Set(interests || []);
+        const skillSet = new Set(skills || []);
+
+        const scored = PROFESSIONS.map(function (prof) {
+          const m = getMarketData(prof, market);
+          // 1. Interest match (0..45)
+          const matchedInterests = prof.interests.filter(function (i) { return interestSet.has(i); }).length;
+          const interestRatio = interestSet.size > 0
+            ? matchedInterests / Math.max(1, Math.min(prof.interests.length, interestSet.size))
+            : 0;
+          const interestScore = Math.min(45, interestRatio * 45);
+
+          // 2. Skill overlap (0..25)
+          const matchedSkills = prof.baseSkills.filter(function (s) { return skillSet.has(s); });
+          const skillScore = prof.baseSkills.length > 0
+            ? (matchedSkills.length / prof.baseSkills.length) * 25
+            : 10;
+
+          // 3. Salary fit against 2026..2035 window (0..20)
+          let salaryScore = 0;
+          if (desiredSalaryUsd <= m.s2035 && desiredSalaryUsd >= m.s2026 * 0.7) {
+            salaryScore = 20;
+          } else if (desiredSalaryUsd < m.s2026 * 0.7) {
+            salaryScore = 16;
+          } else {
+            const ratio = m.s2035 / Math.max(1, desiredSalaryUsd);
+            salaryScore = Math.max(2, Math.min(18, ratio * 20));
+          }
+
+          // 4. Future-proofing (0..10)
+          const futureScore = ((100 - prof.aiRisk) / 100) * 10;
+
+          const total = Math.max(28, Math.min(99, Math.round(interestScore + skillScore + salaryScore + futureScore)));
+
+          // Skill gap derivation
+          const haveList = matchedSkills.slice();
+          const needList = prof.roadmapSkills.filter(function (rs) {
+            const lower = rs.toLowerCase();
+            if (skillSet.has('Python') && lower.indexOf('python') !== -1 && lower.indexOf('asoslari') !== -1) return false;
+            if (skillSet.has('HTML/CSS') && lower.indexOf('html') !== -1) return false;
+            if (skillSet.has('Ingliz tili') && lower === 'ingliz tili asoslari') return false;
+            return true;
+          });
+
+          return {
+            profession: prof,
+            compatibility: total,
+            matchedSkills: haveList,
+            missingSkills: needList
+          };
+        });
+
+        scored.sort(function (a, b) {
+          if (b.compatibility !== a.compatibility) return b.compatibility - a.compatibility;
+          return getMarketData(b.profession, market).s2035 - getMarketData(a.profession, market).s2035;
+        });
+
+        return scored.slice(0, 3);
+      }
+
+      function calculateROI(prof, market, tuitionUsd, studyMonths) {
+        const m = getMarketData(prof, market);
+        const safeCost = Math.max(0, Number(tuitionUsd) || 0);
+        const safeMonths = Math.max(1, Number(studyMonths) || 1);
+
+        // Junior starting salary modeled at ~68% of 2026 market average
+        const juniorMonthly = Math.max(180, Math.round(m.s2026 * 0.68));
+        const paybackMonths = safeCost === 0 ? 0 : Number((safeCost / juniorMonthly).toFixed(1));
+
+        // 5-year realistic income ramp: Y1 junior, Y2 85% of 2026, Y3 100% of 2026, Y4 midpoint, Y5 approaching 2035
+        const y1 = juniorMonthly * 12;
+        const y2 = Math.round(m.s2026 * 0.85) * 12;
+        const y3 = m.s2026 * 12;
+        const y4 = Math.round((m.s2026 + m.s2035) * 0.45) * 12;
+        const y5 = Math.round((m.s2026 * 0.35 + m.s2035 * 0.65)) * 12;
+
+        const net1Year = y1 - safeCost;
+        const net3Year = (y1 + y2 + y3) - safeCost;
+        const net5Year = (y1 + y2 + y3 + y4 + y5) - safeCost;
+        const roiPct = safeCost > 0 ? Math.round((net5Year / safeCost) * 100) : 999;
+
+        return {
+          juniorMonthly: juniorMonthly,
+          paybackMonths: paybackMonths,
+          totalMonthsToBreakEven: Number((safeMonths + paybackMonths).toFixed(1)),
+          net1Year: net1Year,
+          net3Year: net3Year,
+          net5Year: net5Year,
+          tuitionUsd: safeCost,
+          studyMonths: safeMonths,
+          roiPct: roiPct
+        };
+      }
+
+      function computeRpgSalary(prof, market, maxUnlockedLevel) {
+        const m = getMarketData(prof, market);
+        const lvl = Math.max(1, Math.min(4, Number(maxUnlockedLevel) || 1));
+        const factors = {
+          1: Math.round(m.s2026 * 0.42),
+          2: Math.round(m.s2026 * 0.72),
+          3: Math.round(m.s2026 * 1.12),
+          4: m.s2035
+        };
+        return factors[lvl];
+      }
+
+      function computeMindset(answers) {
+        const counts = { 'Tahlilchi': 0, 'Kreativ Ijodkor': 0, 'Tizim Muhandisi': 0, 'Lider': 0 };
+        (answers || []).forEach(function (trait) {
+          if (Object.prototype.hasOwnProperty.call(counts, trait)) {
+            counts[trait] += 1;
+          }
+        });
+        let best = 'Tizim Muhandisi';
+        let bestCount = -1;
+        Object.keys(counts).forEach(function (key) {
+          if (counts[key] > bestCount) {
+            bestCount = counts[key];
+            best = key;
+          }
+        });
+        return MINDSETS[best];
+      }
+
+      function computeReadinessPct(checklistObj, rpgLevel) {
+        const keys = Object.keys(checklistObj || {});
+        const done = keys.filter(function (k) { return Boolean(checklistObj[k]); }).length;
+        const checklistPct = keys.length > 0 ? (done / keys.length) * 70 : 0;
+        const rpgPct = (Math.max(0, Math.min(4, Number(rpgLevel) || 1)) / 4) * 30;
+        return Math.min(100, Math.round(checklistPct + rpgPct));
+      }
+
+      root.FuturePathEngine = {
+        UZS_PER_USD: UZS_PER_USD,
+        SECTORS: SECTORS,
+        PROFESSIONS: PROFESSIONS,
+        MYTHS: MYTHS,
+        SIM_SCENARIOS: SIM_SCENARIOS,
+        MINDSETS: MINDSETS,
+        getMarketData: getMarketData,
+        computeGrowthPct: computeGrowthPct,
+        formatUSD: formatUSD,
+        formatUZS: formatUZS,
+        formatSalaryPair: formatSalaryPair,
+        formatTotalPair: formatTotalPair,
+        getRiskMeta: getRiskMeta,
+        scoreCareers: scoreCareers,
+        calculateROI: calculateROI,
+        computeRpgSalary: computeRpgSalary,
+        computeMindset: computeMindset,
+        computeReadinessPct: computeReadinessPct
+      };
+    })(typeof globalThis !== 'undefined' ? globalThis : window);
+  </script>
+  <script id="fp-app">
+    (function () {
+      'use strict';
+
+      const E = window.FuturePathEngine;
+      const STORAGE_KEY = 'futurepath_2035_state_v1';
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function generatePassportId() {
+        const num = Math.floor(1000 + Math.random() * 9000);
+        return 'FP-2035-' + num;
+      }
+
+      function loadState() {
+        const defaults = {
+          market: 'uz',
+          activeView: 'market',
+          activeSector: 'it',
+          activeLab: 'roi',
+          filter: 'all',
+          search: '',
+          sort: 's2035',
+          compareA: 'ai-ml',
+          compareB: 'basic-web',
+          user: null,
+          targetCareerId: 'ai-ml',
+          checklist: {
+            'Python (NumPy, Pandas)': true,
+            'Chiziqli algebra va ehtimollar': false,
+            'PyTorch / Deep Learning': false,
+            'LLM Fine-tuning va RAG': false,
+            'MLOps va GPU optimizatsiya': false,
+            'Tizimli arxitektura': false
+          },
+          rpgCareerId: 'ai-ml',
+          rpgLevel: 2,
+          mindset: null,
+          passportId: generatePassportId(),
+          passportDraftName: ''
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaults, parsed);
+        } catch (err) {
+          return defaults;
+        }
+      }
+
+      const state = loadState();
+      let simStep = 0;
+      let simAnswers = [];
+      let logoutConfirmPending = false;
+      let toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            market: state.market,
+            activeSector: state.activeSector,
+            activeLab: state.activeLab,
+            compareA: state.compareA,
+            compareB: state.compareB,
+            user: state.user,
+            targetCareerId: state.targetCareerId,
+            checklist: state.checklist,
+            rpgCareerId: state.rpgCareerId,
+            rpgLevel: state.rpgLevel,
+            mindset: state.mindset,
+            passportId: state.passportId,
+            passportDraftName: state.passportDraftName
+          }));
+        } catch (err) {
+          // Storage unavailable
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2800);
+      }
+
+      function getProfession(id) {
+        return E.PROFESSIONS.find(function (p) { return p.id === id; }) || E.PROFESSIONS[1];
+      }
+
+      function formatSignedPct(pct) {
+        if (pct > 0) return '+' + pct + '%';
+        return pct + '%';
+      }
+
+      /* ==============================================================
+         NAVIGATION & GLOBAL MARKET SWITCHER
+         ============================================================== */
+      function setView(viewName) {
+        state.activeView = viewName;
+        document.querySelectorAll('.view').forEach(function (v) {
+          v.classList.toggle('active', v.id === 'view-' + viewName);
+        });
+        document.querySelectorAll('.nav-link[data-view]').forEach(function (btn) {
+          if (btn.dataset.view === viewName) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+        const drawer = document.getElementById('mobile-drawer');
+        const toggle = document.getElementById('mobile-menu-toggle');
+        if (drawer && drawer.classList.contains('open')) {
+          drawer.classList.remove('open');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function setMarket(market) {
+        state.market = market === 'global' ? 'global' : 'uz';
+        document.querySelectorAll('.market-btn').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.market === state.market));
+        });
+        syncAdvisorSalaryBounds();
+        saveState();
+        renderAll();
+        showToast(state.market === 'uz'
+          ? 'O‘zbekiston bozori (UZS / USD) faollashtirildi'
+          : 'Global bozor (AQSH & Yevropa USD) faollashtirildi');
+      }
+
+      function syncNavAuth() {
+        const btn = document.getElementById('nav-auth-btn');
+        const mBtn = document.getElementById('mobile-auth-btn');
+        const label = state.user ? state.user.name : 'Kirish / Ro‘yxat';
+        if (btn) btn.textContent = label;
+        if (mBtn) mBtn.textContent = label;
+      }
+
+      /* ==============================================================
+         VIEW 1: HERO SPOTLIGHT, KPIS & MODULE B TIMELINE
+         ============================================================== */
+      function renderMarketHeroAndKpis() {
+        const market = state.market;
+        const heroLabel = document.getElementById('hero-market-label');
+        const spotSub = document.getElementById('spotlight-sub');
+        if (heroLabel) {
+          heroLabel.textContent = market === 'uz'
+            ? 'O‘zbekiston Bozori (UZS / USD) · 2018–2035 Daromad va AI Xavf Tahlili'
+            : 'Global Bozor (AQSH & Yevropa USD) · 2018–2035 Daromad va AI Xavf Tahlili';
+        }
+        if (spotSub) {
+          spotSub.textContent = market === 'uz'
+            ? 'O‘zbekiston bozori bo‘yicha 2035-yil oylik prognoz (so‘m va USD)'
+            : 'AQSH va Yevropa bozori bo‘yicha 2035-yil oylik prognoz (USD)';
+        }
+
+        const top4 = E.PROFESSIONS.slice().sort(function (a, b) {
+          return E.getMarketData(b, market).s2035 - E.getMarketData(a, market).s2035;
+        }).slice(0, 4);
+        const maxTop = E.getMarketData(top4[0], market).s2035;
+
+        const spotRows = document.getElementById('hero-spotlight-rows');
+        if (spotRows) {
+          spotRows.innerHTML = top4.map(function (p) {
+            const m = E.getMarketData(p, market);
+            const pair = E.formatSalaryPair(m.s2035, market);
+            const pct = E.computeGrowthPct(p, market);
+            const ratio = Math.max(25, Math.round((m.s2035 / maxTop) * 100));
+            return '<div class="spotlight-row">' +
+              '<div><div class="prof-name" style="font-size:14.5px;">' + esc(p.title) + '</div>' +
+              '<div class="muted">' + esc(E.SECTORS[p.sector].name) + ' · AI xavf ' + p.aiRisk + '%</div></div>' +
+              '<div style="text-align:right;"><div class="salary-main" style="color:var(--accent-cyan);">' + esc(pair.primary) + '</div>' +
+              '<div class="salary-alt">' + esc(pair.secondary) + ' · <span class="growth-pos">' + formatSignedPct(pct) + '</span></div></div>' +
+              '<div class="spotlight-bar-track"><div class="spotlight-bar-fill" style="width:' + ratio + '%;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-violet));"></div></div>' +
+              '</div>';
+          }).join('');
+        }
+
+        // Compute 4 real KPIs from dataset
+        const risingList = E.PROFESSIONS.filter(function (p) { return p.category === 'rising'; });
+        const riskList = E.PROFESSIONS.filter(function (p) { return p.category === 'risk'; });
+        const avgRising2035 = Math.round(risingList.reduce(function (s, p) {
+          return s + E.getMarketData(p, market).s2035;
+        }, 0) / risingList.length);
+        const topGrowthProf = E.PROFESSIONS.slice().sort(function (a, b) {
+          return E.computeGrowthPct(b, market) - E.computeGrowthPct(a, market);
+        })[0];
+        const avgRiskPct = Math.round(riskList.reduce(function (s, p) { return s + p.aiRisk; }, 0) / riskList.length);
+
+        const avgPair = E.formatSalaryPair(avgRising2035, market);
+        const kpiEl = document.getElementById('market-kpis');
+        if (kpiEl) {
+          kpiEl.innerHTML =
+            '<div class="kpi-card">' +
+              '<span class="kpi-label">Tahlil qilingan kasblar</span>' +
+              '<span class="kpi-value">' + E.PROFESSIONS.length + ' ta</span>' +
+              '<span class="kpi-sub">5 ta strategik iqtisodiy soha</span>' +
+            '</div>' +
+            '<div class="kpi-card">' +
+              '<span class="kpi-label">O‘sayotgan kasblar o‘rtacha (2035)</span>' +
+              '<span class="kpi-value" style="color:var(--accent-cyan);">' + esc(avgPair.primary) + '</span>' +
+              '<span class="kpi-sub">' + esc(avgPair.secondary) + '</span>' +
+            '</div>' +
+            '<div class="kpi-card">' +
+              '<span class="kpi-label">Eng keskin o‘sish (2018→2035)</span>' +
+              '<span class="kpi-value" style="color:var(--accent-emerald);">' + formatSignedPct(E.computeGrowthPct(topGrowthProf, market)) + '</span>' +
+              '<span class="kpi-sub">' + esc(topGrowthProf.title) + '</span>' +
+            '</div>' +
+            '<div class="kpi-card">' +
+              '<span class="kpi-label">Xavf ostidagi kasblar o‘rtacha AI xavfi</span>' +
+              '<span class="kpi-value" style="color:var(--accent-coral);">' + avgRiskPct + '%</span>' +
+              '<span class="kpi-sub">' + riskList.length + ' ta an’anaviy kasb avtomatlashmoqda</span>' +
+            '</div>';
+        }
+      }
+
+      function renderTimelineTable() {
+        const market = state.market;
+        const query = state.search.trim().toLowerCase();
+
+        let list = E.PROFESSIONS.filter(function (p) {
+          if (state.filter !== 'all' && p.category !== state.filter) return false;
+          if (!query) return true;
+          const hay = (p.title + ' ' + E.SECTORS[p.sector].name + ' ' + p.summary).toLowerCase();
+          return hay.indexOf(query) !== -1;
+        });
+
+        list.sort(function (a, b) {
+          if (state.sort === 'growth') {
+            return E.computeGrowthPct(b, market) - E.computeGrowthPct(a, market);
+          }
+          if (state.sort === 'riskDesc') return b.aiRisk - a.aiRisk;
+          if (state.sort === 'riskAsc') return a.aiRisk - b.aiRisk;
+          return E.getMarketData(b, market).s2035 - E.getMarketData(a, market).s2035;
+        });
+
+        const countEl = document.getElementById('timeline-count-label');
+        if (countEl) {
+          countEl.textContent = list.length + ' ta kasb ko‘rsatilmoqda';
+        }
+
+        const tbody = document.getElementById('timeline-tbody');
+        if (!tbody) return;
+
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:36px 16px;color:var(--text-muted);">Qidiruv shartiga mos kasb topilmadi. Filtrni tozalab qayta urinib ko‘ring.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = list.map(function (p) {
+          const m = E.getMarketData(p, market);
+          const p18 = E.formatSalaryPair(m.s2018, market);
+          const p26 = E.formatSalaryPair(m.s2026, market);
+          const p35 = E.formatSalaryPair(m.s2035, market);
+          const growth = E.computeGrowthPct(p, market);
+          const growthCls = growth >= 40 ? 'growth-pos' : (growth < 0 ? 'growth-neg' : 'growth-flat');
+          const growthArrow = growth >= 0 ? '▲ ' : '▼ ';
+          const riskMeta = E.getRiskMeta(p.aiRisk);
+          const rowMax = Math.max(m.s2018, m.s2026, m.s2035, 1);
+          const w18 = Math.max(8, Math.round((m.s2018 / rowMax) * 100));
+          const w26 = Math.max(8, Math.round((m.s2026 / rowMax) * 100));
+          const w35 = Math.max(8, Math.round((m.s2035 / rowMax) * 100));
+
+          return '<tr>' +
+            '<td><div class="prof-name">' + esc(p.title) + '</div>' +
+            '<div class="prof-sub">' + esc(E.SECTORS[p.sector].name) + ' · ' + p.studyMonths + ' oy tayyorgarlik</div></td>' +
+            '<td class="num-col"><div class="salary-main">' + esc(p18.primary) + '</div><div class="salary-alt">' + esc(p18.secondary) + '</div></td>' +
+            '<td class="num-col"><div class="salary-main">' + esc(p26.primary) + '</div><div class="salary-alt">' + esc(p26.secondary) + '</div></td>' +
+            '<td class="num-col"><div class="salary-main" style="color:' + (growth < 0 ? 'var(--accent-coral)' : 'var(--accent-cyan)') + ';">' + esc(p35.primary) + '</div><div class="salary-alt">' + esc(p35.secondary) + '</div></td>' +
+            '<td><div class="evo-bars" aria-label="2018, 2026 va 2035 maosh taqqoslash">' +
+              '<div class="evo-bar-line"><span>2018</span><div class="evo-track"><div class="evo-fill evo-2018" style="width:' + w18 + '%"></div></div></div>' +
+              '<div class="evo-bar-line"><span>2026</span><div class="evo-track"><div class="evo-fill evo-2026" style="width:' + w26 + '%"></div></div></div>' +
+              '<div class="evo-bar-line"><span>2035</span><div class="evo-track"><div class="evo-fill ' + (growth < 0 ? 'evo-2035-down' : 'evo-2035-up') + '" style="width:' + w35 + '%"></div></div></div>' +
+            '</div></td>' +
+            '<td class="num-col"><span class="num ' + growthCls + '">' + growthArrow + formatSignedPct(growth) + '</span></td>' +
+            '<td class="risk-cell">' +
+              '<div class="risk-top"><span class="' + riskMeta.cls + '">' + riskMeta.label + '</span><strong class="num ' + riskMeta.cls + '">' + p.aiRisk + '%</strong></div>' +
+              '<div class="risk-track"><div class="risk-fill ' + riskMeta.bg + '" style="width:' + p.aiRisk + '%"></div></div>' +
+            '</td>' +
+            '<td class="num-col"><button type="button" class="btn btn-secondary btn-sm" data-open-day="' + esc(p.id) + '" aria-label="' + esc(p.title) + ' kunlik ish tartibi">1 kunlik tartib</button></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      /* ==============================================================
+         VIEW 2: MODULE C — SECTORS & COMPARE MODE
+         ============================================================== */
+      function renderSectors() {
+        const market = state.market;
+        const sectorId = state.activeSector;
+        const sectorProfs = E.PROFESSIONS.filter(function (p) { return p.sector === sectorId; });
+        const sorted = sectorProfs.slice().sort(function (a, b) {
+          return E.getMarketData(a, market).s2035 - E.getMarketData(b, market).s2035;
+        });
+        const low = sorted[0];
+        const high = sorted[sorted.length - 1];
+        const lowSal = E.getMarketData(low, market).s2035;
+        const highSal = E.getMarketData(high, market).s2035;
+        const ratio = (highSal / Math.max(1, lowSal)).toFixed(1);
+
+        const lowPair = E.formatSalaryPair(lowSal, market);
+        const highPair = E.formatSalaryPair(highSal, market);
+
+        const gapBanner = document.getElementById('sector-gap-banner');
+        if (gapBanner) {
+          gapBanner.innerHTML =
+            '<div>' +
+              '<div class="muted">An’anaviy / Boshlang‘ich daraja (2035)</div>' +
+              '<h3 style="margin:4px 0;">' + esc(low.title) + '</h3>' +
+              '<div class="salary-main" style="color:var(--accent-coral);">' + esc(lowPair.primary) + ' <span class="salary-alt">(' + esc(lowPair.secondary) + ')</span></div>' +
+            '</div>' +
+            '<div class="gap-divider">VS</div>' +
+            '<div>' +
+              '<div class="muted">Sohadagi eng yuqori daromadli ekspert (2035)</div>' +
+              '<h3 style="margin:4px 0;">' + esc(high.title) + '</h3>' +
+              '<div class="salary-main" style="color:var(--accent-cyan);">' + esc(highPair.primary) + ' <span class="salary-alt">(' + esc(highPair.secondary) + ')</span></div>' +
+            '</div>' +
+            '<div class="gap-multiplier">' +
+              '<div class="muted">Soha ichidagi daromad farqi</div>' +
+              '<div class="gap-multiplier-val num">' + ratio + 'x</div>' +
+            '</div>';
+        }
+
+        const grid = document.getElementById('sector-cards-grid');
+        if (grid) {
+          grid.innerHTML = sectorProfs.map(function (p) {
+            const m = E.getMarketData(p, market);
+            const p26 = E.formatSalaryPair(m.s2026, market);
+            const p35 = E.formatSalaryPair(m.s2035, market);
+            const growth = E.computeGrowthPct(p, market);
+            const riskMeta = E.getRiskMeta(p.aiRisk);
+            return '<article class="glass-card career-card">' +
+              '<div>' +
+                '<div class="meta-row" style="margin-bottom:8px;">' +
+                  '<span>' + p.studyMonths + ' oy o‘qish</span>' +
+                  '<span class="meta-sep">·</span>' +
+                  '<span>Remote ' + p.remotePct + '%</span>' +
+                  '<span class="meta-sep">·</span>' +
+                  '<span class="' + riskMeta.cls + '">AI xavf ' + p.aiRisk + '%</span>' +
+                '</div>' +
+                '<h3 style="margin-bottom:8px;">' + esc(p.title) + '</h3>' +
+                '<p style="font-size:13.5px;">' + esc(p.summary) + '</p>' +
+              '</div>' +
+              '<div class="career-card-metrics">' +
+                '<div><div class="muted">2026-yil</div><div class="salary-main">' + esc(p26.primary) + '</div><div class="salary-alt">' + esc(p26.secondary) + '</div></div>' +
+                '<div><div class="muted">2035-yil (' + formatSignedPct(growth) + ')</div><div class="salary-main" style="color:' + (growth < 0 ? 'var(--accent-coral)' : 'var(--accent-cyan)') + ';">' + esc(p35.primary) + '</div><div class="salary-alt">' + esc(p35.secondary) + '</div></div>' +
+              '</div>' +
+              '<div class="career-card-actions">' +
+                '<button type="button" class="btn btn-primary btn-sm" data-open-day="' + esc(p.id) + '">1 Kunlik Ish Tartibi</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-compare-add="' + esc(p.id) + '">Taqqoslash</button>' +
+              '</div>' +
+            '</article>';
+          }).join('');
+        }
+      }
+
+      function populateCareerSelects() {
+        const optionsHtml = E.PROFESSIONS.map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(p.title) + ' (' + esc(E.SECTORS[p.sector].name) + ')</option>';
+        }).join('');
+
+        ['compare-a', 'compare-b', 'roi-career', 'rpg-career-select', 'passport-career-select'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = optionsHtml;
+        });
+
+        const ca = document.getElementById('compare-a');
+        const cb = document.getElementById('compare-b');
+        const roiSel = document.getElementById('roi-career');
+        const rpgSel = document.getElementById('rpg-career-select');
+        const passSel = document.getElementById('passport-career-select');
+
+        if (ca) ca.value = state.compareA;
+        if (cb) cb.value = state.compareB;
+        if (roiSel) roiSel.value = state.targetCareerId;
+        if (rpgSel) rpgSel.value = state.rpgCareerId;
+        if (passSel) passSel.value = state.targetCareerId;
+      }
+
+      function renderCompare() {
+        const market = state.market;
+        const a = getProfession(state.compareA);
+        const b = getProfession(state.compareB);
+        const ma = E.getMarketData(a, market);
+        const mb = E.getMarketData(b, market);
+        const ga = E.computeGrowthPct(a, market);
+        const gb = E.computeGrowthPct(b, market);
+
+        const rows = [
+          {
+            label: '2018-yil maosh',
+            va: ma.s2018, vb: mb.s2018,
+            ta: E.formatSalaryPair(ma.s2018, market).primary,
+            tb: E.formatSalaryPair(mb.s2018, market).primary,
+            higherWins: true
+          },
+          {
+            label: '2026-yil maosh',
+            va: ma.s2026, vb: mb.s2026,
+            ta: E.formatSalaryPair(ma.s2026, market).primary,
+            tb: E.formatSalaryPair(mb.s2026, market).primary,
+            higherWins: true
+          },
+          {
+            label: '2035-yil prognoz',
+            va: ma.s2035, vb: mb.s2035,
+            ta: E.formatSalaryPair(ma.s2035, market).primary,
+            tb: E.formatSalaryPair(mb.s2035, market).primary,
+            higherWins: true
+          },
+          {
+            label: 'O‘sish (2018→2035)',
+            va: Math.max(0, ga + 100), vb: Math.max(0, gb + 100),
+            ta: formatSignedPct(ga), tb: formatSignedPct(gb),
+            higherWins: true
+          },
+          {
+            label: 'O‘qish muddati',
+            va: a.studyMonths, vb: b.studyMonths,
+            ta: a.studyMonths + ' oy', tb: b.studyMonths + ' oy',
+            higherWins: false
+          },
+          {
+            label: 'AI Xavf Indeksi (past yaxshi)',
+            va: a.aiRisk, vb: b.aiRisk,
+            ta: a.aiRisk + '%', tb: b.aiRisk + '%',
+            higherWins: false
+          },
+          {
+            label: 'Stress darajasi (1–10)',
+            va: a.stress, vb: b.stress,
+            ta: a.stress + ' / 10', tb: b.stress + ' / 10',
+            higherWins: false
+          },
+          {
+            label: '2035 Bozor talabi',
+            va: a.demand, vb: b.demand,
+            ta: a.demand + ' / 100', tb: b.demand + ' / 100',
+            higherWins: true
+          }
+        ];
+
+        const container = document.getElementById('compare-results');
+        if (!container) return;
+        container.innerHTML = rows.map(function (r) {
+          const maxVal = Math.max(r.va, r.vb, 1);
+          const wa = Math.max(6, Math.round((r.va / maxVal) * 100));
+          const wb = Math.max(6, Math.round((r.vb / maxVal) * 100));
+          const aWin = r.higherWins ? r.va > r.vb : r.va < r.vb;
+          const bWin = r.higherWins ? r.vb > r.va : r.vb < r.va;
+
+          return '<div class="compare-row">' +
+            '<div class="compare-side-a">' +
+              '<div class="salary-main ' + (aWin ? 'winner-text' : '') + '">' + esc(r.ta) + '</div>' +
+              '<div class="compare-bar-wrap"><div class="compare-bar-a" style="width:' + wa + '%"></div></div>' +
+            '</div>' +
+            '<div class="compare-metric-name">' + esc(r.label) + '</div>' +
+            '<div class="compare-side-b">' +
+              '<div class="salary-main ' + (bWin ? 'winner-text' : '') + '">' + esc(r.tb) + '</div>' +
+              '<div class="compare-bar-wrap"><div class="compare-bar-b" style="width:' + wb + '%"></div></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ==============================================================
+         DAY IN THE LIFE MODAL
+         ============================================================== */
+      function openDayModal(profId) {
+        const p = getProfession(profId);
+        const m = E.getMarketData(p, state.market);
+        const p35 = E.formatSalaryPair(m.s2035, state.market);
+        const titleEl = document.getElementById('day-modal-title');
+        const subEl = document.getElementById('day-modal-sub');
+        const bodyEl = document.getElementById('day-modal-body');
+
+        if (titleEl) titleEl.textContent = p.title + ' — 1 Kunlik Ish Tartibi';
+        if (subEl) subEl.textContent = E.SECTORS[p.sector].name + ' · 2035 prognoz: ' + p35.primary + ' (' + p35.secondary + ')';
+
+        if (bodyEl) {
+          bodyEl.innerHTML =
+            '<div class="day-metrics">' +
+              '<div class="roi-stat"><div class="muted">Ekran vaqti</div><strong class="num" style="font-size:1.25rem;color:var(--accent-cyan);">' + p.screenPct + '%</strong></div>' +
+              '<div class="roi-stat"><div class="muted">Stress darajasi</div><strong class="num" style="font-size:1.25rem;color:var(--accent-gold);">' + p.stress + ' / 10</strong></div>' +
+              '<div class="roi-stat"><div class="muted">Masofaviy (Remote)</div><strong class="num" style="font-size:1.25rem;color:var(--accent-emerald);">' + p.remotePct + '%</strong></div>' +
+            '</div>' +
+            '<div class="schedule-list">' +
+              p.schedule.map(function (row) {
+                return '<div class="schedule-row"><span class="schedule-time">' + esc(row[0]) + '</span><span>' + esc(row[1]) + '</span></div>';
+              }).join('') +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;">' +
+              '<button type="button" class="btn btn-primary" data-save-target="' + esc(p.id) + '">Shaxsiy Kabinetga Maqsad qilib Saqlash</button>' +
+              '<button type="button" class="btn btn-secondary" data-close-modal="modal-day">Yopish</button>' +
+            '</div>';
+        }
+        openModal('modal-day');
+      }
+
+      /* ==============================================================
+         VIEW 3: MODULE D — SMART CAREER ADVISOR
+         ============================================================== */
+      function syncAdvisorSalaryBounds() {
+        const slider = document.getElementById('advisor-salary');
+        const minLbl = document.getElementById('advisor-salary-min');
+        const maxLbl = document.getElementById('advisor-salary-max');
+        if (!slider) return;
+        if (state.market === 'global') {
+          slider.min = '3000';
+          slider.max = '40000';
+          slider.step = '1000';
+          if (Number(slider.value) < 3000) slider.value = '16000';
+          if (minLbl) minLbl.textContent = '$3,000/oy';
+          if (maxLbl) maxLbl.textContent = '$40,000/oy';
+        } else {
+          slider.min = '500';
+          slider.max = '9000';
+          slider.step = '250';
+          if (Number(slider.value) > 9000) slider.value = '3500';
+          if (minLbl) minLbl.textContent = '$500 (6.4 mln so‘m)';
+          if (maxLbl) maxLbl.textContent = '$9,000 (115.2 mln so‘m)';
+        }
+        updateAdvisorSalaryDisplay();
+      }
+
+      function updateAdvisorSalaryDisplay() {
+        const slider = document.getElementById('advisor-salary');
+        const out = document.getElementById('advisor-salary-val');
+        if (!slider || !out) return;
+        const val = Number(slider.value);
+        const pair = E.formatSalaryPair(val, state.market);
+        out.textContent = state.market === 'uz' ? pair.primary + ' (' + pair.secondary + ')' : pair.primary;
+      }
+
+      function runAdvisorAnalysis(showErrorOnEmpty) {
+        const interests = Array.from(document.querySelectorAll('#advisor-interests input:checked')).map(function (i) { return i.value; });
+        const skills = Array.from(document.querySelectorAll('#advisor-skills input:checked')).map(function (i) { return i.value; });
+        const desired = Number(document.getElementById('advisor-salary').value);
+        const errEl = document.getElementById('advisor-error');
+        const outEl = document.getElementById('advisor-output');
+
+        if (interests.length === 0) {
+          if (showErrorOnEmpty && errEl) {
+            errEl.textContent = 'Iltimos, kamida 1 ta qiziqish yo‘nalishini belgilang.';
+          }
+          return;
+        }
+        if (errEl) errEl.textContent = '';
+
+        const top3 = E.scoreCareers(interests, skills, desired, state.market);
+        if (!outEl) return;
+
+        outEl.innerHTML =
+          '<h3 style="margin-bottom:6px;">Siz uchun TOP-3 eng mos kelajak kasblari</h3>' +
+          '<p class="muted" style="margin-bottom:18px;">Qiziqish, hozirgi ko‘nikma, maqsad daromad va AI xavfsizligi bo‘yicha hisoblandi.</p>' +
+          top3.map(function (item, idx) {
+            const p = item.profession;
+            const m = E.getMarketData(p, state.market);
+            const p26 = E.formatSalaryPair(m.s2026, state.market);
+            const p35 = E.formatSalaryPair(m.s2035, state.market);
+            const haveHtml = item.matchedSkills.length > 0
+              ? item.matchedSkills.map(function (s) { return '<li class="skill-have">✓ ' + esc(s) + '</li>'; }).join('')
+              : '<li class="muted">Asosiy ko‘nikmalarni 1-bosqichdan boshlaysiz</li>';
+            const needHtml = item.missingSkills.map(function (s, si) {
+              return '<li class="skill-need">' + (si + 1) + '. ' + esc(s) + '</li>';
+            }).join('');
+
+            return '<div class="rec-card ' + (idx === 0 ? 'top-pick' : '') + '">' +
+              '<div class="rec-header">' +
+                '<div>' +
+                  '<div class="meta-row"><span>#' + (idx + 1) + ' Tavsiya</span><span class="meta-sep">·</span><span>' + esc(E.SECTORS[p.sector].name) + '</span><span class="meta-sep">·</span><span>AI xavf ' + p.aiRisk + '%</span></div>' +
+                  '<h3 style="margin-top:4px;">' + esc(p.title) + '</h3>' +
+                  '<div class="muted" style="margin-top:4px;">2026: ' + esc(p26.primary) + ' → 2035: <strong style="color:var(--text-primary);">' + esc(p35.primary) + '</strong></div>' +
+                '</div>' +
+                '<div class="match-score num">' + item.compatibility + '% moslik</div>' +
+              '</div>' +
+              '<div class="skill-gap-grid">' +
+                '<div><strong style="font-size:12.5px;color:var(--accent-emerald);">Allaqachon bilasiz:</strong><ul class="skill-list">' + haveHtml + '</ul></div>' +
+                '<div><strong style="font-size:12.5px;color:var(--accent-gold);">O‘rganishingiz shart (Yo‘l xarita):</strong><ul class="skill-list">' + needHtml + '</ul></div>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+                '<button type="button" class="btn btn-primary btn-sm" data-save-target="' + esc(p.id) + '" data-matched-skills="' + esc(JSON.stringify(item.matchedSkills)) + '">Shaxsiy Kabinetga Maqsad qilib Saqlash</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-open-day="' + esc(p.id) + '">1 Kunlik Tartib</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+      }
+
+      function saveTargetCareer(profId, matchedSkillsArr) {
+        const p = getProfession(profId);
+        state.targetCareerId = p.id;
+        state.rpgCareerId = p.id;
+
+        const matchedSet = new Set(matchedSkillsArr || []);
+        const newChecklist = {};
+        p.roadmapSkills.forEach(function (skill) {
+          const lower = skill.toLowerCase();
+          let preChecked = false;
+          if (matchedSet.has('Python') && lower.indexOf('python') !== -1) preChecked = true;
+          if (matchedSet.has('HTML/CSS') && lower.indexOf('html') !== -1) preChecked = true;
+          if (matchedSet.has('Ingliz tili') && lower.indexOf('ingliz') !== -1) preChecked = true;
+          newChecklist[skill] = preChecked;
+        });
+        state.checklist = newChecklist;
+
+        const rpgSel = document.getElementById('rpg-career-select');
+        const passSel = document.getElementById('passport-career-select');
+        const roiSel = document.getElementById('roi-career');
+        if (rpgSel) rpgSel.value = p.id;
+        if (passSel) passSel.value = p.id;
+        if (roiSel) roiSel.value = p.id;
+
+        saveState();
+        renderCabinet();
+        renderRpgTree();
+        renderPassport();
+        renderROI();
+        closeModal('modal-day');
+        showToast('“' + p.title + '” Shaxsiy Kabinetga maqsad qilib saqlandi!');
+      }
+
+      /* ==============================================================
+         VIEW 4: MODULE E — LAB FEATURES
+         ============================================================== */
+      function setLabTab(labId) {
+        state.activeLab = labId;
+        document.querySelectorAll('[data-lab]').forEach(function (btn) {
+          btn.setAttribute('aria-selected', String(btn.dataset.lab === labId));
+        });
+        document.querySelectorAll('.lab-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'lab-' + labId);
+        });
+        saveState();
+      }
+
+      function renderROI() {
+        const sel = document.getElementById('roi-career');
+        const costInput = document.getElementById('roi-cost');
+        const monthsInput = document.getElementById('roi-months');
+        const out = document.getElementById('roi-results');
+        if (!sel || !costInput || !monthsInput || !out) return;
+
+        const p = getProfession(sel.value || state.targetCareerId);
+        const res = E.calculateROI(p, state.market, Number(costInput.value), Number(monthsInput.value));
+
+        const jrPair = E.formatSalaryPair(res.juniorMonthly, state.market);
+        const net1Pair = E.formatTotalPair(Math.abs(res.net1Year), state.market);
+        const net3Pair = E.formatTotalPair(Math.abs(res.net3Year), state.market);
+        const net5Pair = E.formatTotalPair(Math.abs(res.net5Year), state.market);
+        const costPair = E.formatTotalPair(res.tuitionUsd, state.market);
+
+        const costHint = document.getElementById('roi-cost-hint');
+        if (costHint) {
+          costHint.textContent = state.market === 'uz'
+            ? 'Taxminan ' + E.formatUZS(res.tuitionUsd) + ' (' + E.formatUSD(res.tuitionUsd) + ')'
+            : 'Global bozor bo‘yicha: ' + E.formatUSD(res.tuitionUsd);
+        }
+
+        const maxBar = Math.max(res.net5Year, res.tuitionUsd, 1);
+        const wCost = Math.max(4, Math.min(100, Math.round((res.tuitionUsd / maxBar) * 100)));
+        const w1 = Math.max(4, Math.min(100, Math.round((Math.max(0, res.net1Year) / maxBar) * 100)));
+        const w3 = Math.max(4, Math.min(100, Math.round((Math.max(0, res.net3Year) / maxBar) * 100)));
+        const w5 = Math.max(4, Math.min(100, Math.round((Math.max(0, res.net5Year) / maxBar) * 100)));
+
+        out.innerHTML =
+          '<h3 style="margin-bottom:4px;">' + esc(p.title) + ' — Moliyaviy Oqlash Natijasi</h3>' +
+          '<p class="muted" style="margin-bottom:16px;">Boshlang‘ich Junior maosh: ' + esc(jrPair.primary) + ' (' + esc(jrPair.secondary) + ')</p>' +
+          '<div class="roi-kpis">' +
+            '<div class="roi-stat"><div class="muted">Ishga kirgach oqlash</div><div class="salary-main" style="font-size:1.3rem;color:var(--accent-cyan);">' + res.paybackMonths + ' oy</div></div>' +
+            '<div class="roi-stat"><div class="muted">5 yillik sof daromad</div><div class="salary-main" style="font-size:1.3rem;color:var(--accent-emerald);">' + (res.net5Year < 0 ? '-' : '') + esc(net5Pair.primary) + '</div><div class="salary-alt">' + esc(net5Pair.secondary) + '</div></div>' +
+            '<div class="roi-stat"><div class="muted">5 yillik ROI</div><div class="salary-main" style="font-size:1.3rem;color:var(--accent-violet);">' + (res.roiPct >= 0 ? '+' : '') + res.roiPct + '%</div></div>' +
+          '</div>' +
+          '<div class="roi-bars">' +
+            '<div class="roi-bar-row"><div class="roi-bar-head"><span>Ta’lim xarajati</span><strong class="num">' + esc(costPair.primary) + '</strong></div><div class="roi-bar-track"><div class="roi-bar-fill" style="width:' + wCost + '%;background:var(--accent-coral);"></div></div></div>' +
+            '<div class="roi-bar-row"><div class="roi-bar-head"><span>1-yillik sof foyda</span><strong class="num" style="color:' + (res.net1Year < 0 ? 'var(--accent-coral)' : 'var(--text-primary)') + ';">' + (res.net1Year < 0 ? '-' : '') + esc(net1Pair.primary) + '</strong></div><div class="roi-bar-track"><div class="roi-bar-fill" style="width:' + w1 + '%;background:var(--accent-gold);"></div></div></div>' +
+            '<div class="roi-bar-row"><div class="roi-bar-head"><span>3-yillik sof foyda</span><strong class="num">' + (res.net3Year < 0 ? '-' : '') + esc(net3Pair.primary) + '</strong></div><div class="roi-bar-track"><div class="roi-bar-fill" style="width:' + w3 + '%;background:var(--accent-violet);"></div></div></div>' +
+            '<div class="roi-bar-row"><div class="roi-bar-head"><span>5-yillik umumiy sof daromad</span><strong class="num" style="color:var(--accent-cyan);">' + (res.net5Year < 0 ? '-' : '') + esc(net5Pair.primary) + '</strong></div><div class="roi-bar-track"><div class="roi-bar-fill" style="width:' + w5 + '%;background:linear-gradient(90deg,var(--accent-emerald),var(--accent-cyan));"></div></div></div>' +
+          '</div>';
+      }
+
+      function renderMyths() {
+        const el = document.getElementById('myths-container');
+        if (!el) return;
+        el.innerHTML = E.MYTHS.map(function (item, idx) {
+          return '<article class="myth-row">' +
+            '<div class="myth-col">' +
+              '<div class="myth-label-bad">Soxta trend / Afsona #' + (idx + 1) + '</div>' +
+              '<h3 style="font-size:1.05rem;">' + esc(item.myth) + '</h3>' +
+            '</div>' +
+            '<div>' +
+              '<div class="myth-label-good">2026–2035 Real Bozor Haqiqati</div>' +
+              '<p style="font-size:14.5px;color:var(--text-primary);">' + esc(item.reality) + '</p>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderRpgTree() {
+        const p = getProfession(state.rpgCareerId);
+        const salaryUsd = E.computeRpgSalary(p, state.market, state.rpgLevel);
+        const pair = E.formatSalaryPair(salaryUsd, state.market);
+        const meterEl = document.getElementById('rpg-salary-meter');
+        const statusEl = document.getElementById('rpg-level-status');
+        const nodesEl = document.getElementById('rpg-nodes');
+
+        if (meterEl) meterEl.textContent = pair.primary;
+        if (statusEl) {
+          statusEl.textContent = pair.secondary + ' · Ochilgan daraja: Level ' + state.rpgLevel + ' / 4';
+        }
+        if (nodesEl) {
+          nodesEl.innerHTML = p.rpg.map(function (node) {
+            const unlocked = node.level <= state.rpgLevel;
+            const lvlSal = E.formatSalaryPair(E.computeRpgSalary(p, state.market, node.level), state.market);
+            return '<button type="button" class="rpg-node ' + (unlocked ? 'unlocked' : '') + '" data-rpg-level="' + node.level + '" aria-pressed="' + String(unlocked) + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
+                '<span class="rpg-level-tag">Level ' + node.level + ' · ' + esc(node.period) + '</span>' +
+                '<span style="font-size:12px;color:' + (unlocked ? 'var(--accent-cyan)' : 'var(--text-muted)') + ';">' + (unlocked ? 'Ochilgan ✓' : 'Yopiq') + '</span>' +
+              '</div>' +
+              '<h3>' + esc(node.title) + '</h3>' +
+              '<div class="salary-main" style="color:' + (unlocked ? 'var(--accent-emerald)' : 'var(--text-muted)') + ';">' + esc(lvlSal.primary) + '</div>' +
+              '<ul class="rpg-skill-items">' +
+                node.skills.map(function (sk) { return '<li>• ' + esc(sk) + '</li>'; }).join('') +
+              '</ul>' +
+            '</button>';
+          }).join('');
+        }
+      }
+
+      function renderSimulator() {
+        const container = document.getElementById('sim-container');
+        if (!container) return;
+
+        if (simStep >= E.SIM_SCENARIOS.length || (simAnswers.length === 0 && state.mindset && simStep === -1)) {
+          const mObj = state.mindset || E.MINDSETS['Tizim Muhandisi'];
+          container.innerHTML =
+            '<div class="meta-row" style="margin-bottom:8px;"><span>Vaziyatli Mini-Simulyator Natijasi</span><span class="meta-sep">·</span><span style="color:var(--accent-emerald);">Profilingizda saqlandi</span></div>' +
+            '<h3 style="font-size:1.75rem;color:var(--accent-cyan);margin-bottom:10px;">Sizning xarakter nishoningiz: ' + esc(mObj.title) + '</h3>' +
+            '<p style="font-size:15.5px;margin-bottom:18px;">' + esc(mObj.desc) + '</p>' +
+            '<div style="padding:16px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border-hairline);margin-bottom:20px;">' +
+              '<div class="muted" style="margin-bottom:8px;">Ushbu xarakter turiga eng mos 2035 kasblari:</div>' +
+              '<div class="meta-row" style="color:var(--text-primary);font-weight:600;">' +
+                mObj.suggested.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<span class="meta-sep">·</span>') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+              '<button type="button" class="btn btn-primary" id="sim-go-passport">2035 Pasportda ko‘rish</button>' +
+              '<button type="button" class="btn btn-secondary" id="sim-restart-btn">Testni qayta topshirish</button>' +
+            '</div>';
+          return;
+        }
+
+        const q = E.SIM_SCENARIOS[simStep];
+        const pct = Math.round(((simStep + 1) / E.SIM_SCENARIOS.length) * 100);
+        container.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span class="muted">Vaziyatli Mini-Simulyator (Xarakter Testi)</span>' +
+            '<strong class="num" style="color:var(--accent-cyan);">' + (simStep + 1) + ' / ' + E.SIM_SCENARIOS.length + '</strong>' +
+          '</div>' +
+          '<div class="sim-progress-track"><div class="sim-progress-fill" style="width:' + pct + '%"></div></div>' +
+          '<h3 style="font-size:1.25rem;margin-bottom:8px;">' + esc(q.title) + '</h3>' +
+          '<p>' + esc(q.prompt) + '</p>' +
+          '<div class="sim-options">' +
+            q.options.map(function (opt, idx) {
+              return '<button type="button" class="sim-opt-btn" data-sim-trait="' + esc(opt.trait) + '"><strong>' + String.fromCharCode(65 + idx) + '.</strong> ' + esc(opt.text) + '</button>';
+            }).join('') +
+          '</div>';
+      }
+
+      function renderPassport() {
+        const preview = document.getElementById('passport-preview-wrap');
+        const nameInput = document.getElementById('passport-name-input');
+        const careerSel = document.getElementById('passport-career-select');
+        if (!preview) return;
+
+        const displayName = (state.user && state.user.name) || state.passportDraftName || 'Kelajak Mutaxassisi';
+        if (nameInput && document.activeElement !== nameInput) {
+          nameInput.value = (state.user && state.user.name) || state.passportDraftName || '';
+        }
+        const profId = (careerSel && careerSel.value) || state.targetCareerId;
+        const p = getProfession(profId);
+        const m = E.getMarketData(p, state.market);
+        const p35 = E.formatSalaryPair(m.s2035, state.market);
+        const readiness = E.computeReadinessPct(state.checklist, state.rpgLevel);
+        const mindsetLabel = state.mindset ? state.mindset.title : 'Aniqlanmagan (Testdan o‘ting)';
+        const statusText = state.user ? state.user.status + ', ' + state.user.age + ' yosh' : 'FuturePath A’zosi';
+
+        preview.innerHTML =
+          '<div class="passport-card" id="printable-passport">' +
+            '<div class="passport-inner">' +
+              '<div class="passport-top">' +
+                '<div>' +
+                  '<div style="font-size:12px;color:var(--accent-cyan);font-weight:700;letter-spacing:0.06em;">FUTUREPATH 2035 · RAQAMLI KARYERA PASPORTI</div>' +
+                  '<h3 style="font-size:1.65rem;margin-top:6px;">' + esc(displayName) + '</h3>' +
+                  '<div class="muted">' + esc(statusText) + '</div>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:12px;text-align:right;">' +
+                  '<div>' +
+                    '<div class="muted">Pasport ID</div>' +
+                    '<div class="num" style="font-weight:700;color:var(--text-primary);font-size:1rem;">' + esc(state.passportId) + '</div>' +
+                  '</div>' +
+                  '<svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">' +
+                    '<rect x="2" y="2" width="36" height="36" rx="9" stroke="rgba(0,245,212,0.55)" stroke-width="1.5" fill="rgba(0,245,212,0.08)"/>' +
+                    '<path d="M12 15h16M12 20h16M12 25h10" stroke="#00f5d4" stroke-width="1.6" stroke-linecap="round"/>' +
+                    '<circle cx="27" cy="25" r="2.5" fill="#8b5cf6"/>' +
+                  '</svg>' +
+                '</div>' +
+              '</div>' +
+              '<div class="passport-grid">' +
+                '<div><div class="passport-field-label">Tanlangan 2035 kasbi</div><div class="passport-field-val">' + esc(p.title) + '</div></div>' +
+                '<div><div class="passport-field-label">2035-yil prognoz maoshi</div><div class="passport-field-val num" style="color:var(--accent-cyan);">' + esc(p35.primary) + '</div><div class="muted">' + esc(p35.secondary) + '</div></div>' +
+                '<div><div class="passport-field-label">Tayyorlik darajasi</div><div class="passport-field-val num" style="color:var(--accent-emerald);">' + readiness + '%</div></div>' +
+                '<div><div class="passport-field-label">Xarakter nishoni</div><div class="passport-field-val" style="color:var(--accent-violet);">' + esc(mindsetLabel) + '</div></div>' +
+              '</div>' +
+              '<div class="risk-track" style="height:8px;margin-bottom:16px;"><div class="risk-fill" style="width:' + readiness + '%;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-violet));"></div></div>' +
+              '<div class="passport-footer">' +
+                '<span>Soha: ' + esc(E.SECTORS[p.sector].name) + ' · AI xavfsizligi: ' + (100 - p.aiRisk) + '%</span>' +
+                '<span class="num">Chiqarilgan: 2026</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* ==============================================================
+         VIEW 5: MODULE A — PERSONAL CABINET (localStorage)
+         ============================================================== */
+      function renderCabinet() {
+        const container = document.getElementById('cabinet-content');
+        if (!container) return;
+
+        const targetProf = getProfession(state.targetCareerId);
+        const m = E.getMarketData(targetProf, state.market);
+        const targetSal = E.formatSalaryPair(m.s2035, state.market);
+        const checklistKeys = Object.keys(state.checklist || {});
+        const doneCount = checklistKeys.filter(function (k) { return state.checklist[k]; }).length;
+        const checklistPct = checklistKeys.length > 0 ? Math.round((doneCount / checklistKeys.length) * 100) : 0;
+        const totalReadiness = E.computeReadinessPct(state.checklist, state.rpgLevel);
+
+        let leftHtml = '';
+        if (!state.user) {
+          leftHtml =
+            '<div class="glass-panel">' +
+              '<h3 style="font-size:1.35rem;margin-bottom:8px;">Shaxsiy profilingiz hali faollashtirilmagan</h3>' +
+              '<p style="margin-bottom:20px;">Ro‘yxatdan o‘ting — ismingiz yuqori menyuda ko‘rinadi, barcha maqsadlaringiz, RPG darajangiz va 2035 Karyera Pasportingiz brauzeringizda doimiy saqlanadi.</p>' +
+              '<button type="button" class="btn btn-primary" id="cabinet-open-register">Ro‘yxatdan o‘tish / Profil yaratish</button>' +
+            '</div>';
+        } else {
+          const curInc = E.formatSalaryPair(state.user.currentIncome, state.market);
+          const goalInc = E.formatSalaryPair(state.user.goalIncome, state.market);
+          leftHtml =
+            '<div class="glass-panel">' +
+              '<div class="meta-row" style="margin-bottom:6px;">' +
+                '<span>' + esc(state.user.status) + '</span>' +
+                '<span class="meta-sep">·</span>' +
+                '<span>' + esc(state.user.age) + ' yosh</span>' +
+                '<span class="meta-sep">·</span>' +
+                '<span class="num">' + esc(state.passportId) + '</span>' +
+              '</div>' +
+              '<h3 style="font-size:1.55rem;">' + esc(state.user.name) + '</h3>' +
+              '<div class="profile-stats">' +
+                '<div class="roi-stat"><div class="muted">Hozirgi oylik daromad</div><div class="salary-main">' + esc(curInc.primary) + '</div><div class="salary-alt">' + esc(curInc.secondary) + '</div></div>' +
+                '<div class="roi-stat"><div class="muted">Maqsad oylik daromad</div><div class="salary-main" style="color:var(--accent-cyan);">' + esc(goalInc.primary) + '</div><div class="salary-alt">' + esc(goalInc.secondary) + '</div></div>' +
+                '<div class="roi-stat"><div class="muted">Xarakter nishoni</div><div class="salary-main" style="color:var(--accent-violet);">' + esc(state.mindset ? state.mindset.title : 'Aniqlanmagan') + '</div></div>' +
+                '<div class="roi-stat"><div class="muted">RPG Karyera Darajasi</div><div class="salary-main" style="color:var(--accent-emerald);">Level ' + state.rpgLevel + ' / 4</div></div>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="cabinet-edit-btn">Profilni tahrirlash</button>' +
+                '<button type="button" class="btn btn-violet btn-sm" id="cabinet-passport-btn">2035 Pasportni ochish</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" id="cabinet-logout-btn">' + (logoutConfirmPending ? 'Tasdiqlash: Chiqish' : 'Chiqish') + '</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        const rightHtml =
+          '<div class="glass-panel">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+              '<div>' +
+                '<div class="muted">Tanlangan maqsad kasb</div>' +
+                '<h3 style="margin-top:4px;">' + esc(targetProf.title) + '</h3>' +
+                '<div class="muted" style="margin-top:3px;">2035 prognoz: <strong style="color:var(--accent-cyan);">' + esc(targetSal.primary) + '</strong> (' + esc(targetSal.secondary) + ')</div>' +
+              '</div>' +
+              '<div style="text-align:right;">' +
+                '<div class="muted">O‘zlashtirish</div>' +
+                '<div class="num" style="font-size:1.55rem;font-weight:700;color:var(--accent-emerald);">' + checklistPct + '%</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="risk-track" style="height:8px;margin-top:14px;"><div class="risk-fill" style="width:' + checklistPct + '%;background:linear-gradient(90deg,var(--accent-emerald),var(--accent-cyan));"></div></div>' +
+            '<div class="muted" style="margin-top:8px;">Umumiy pasport tayyorligi (Ko‘nikmalar + RPG): <strong class="num" style="color:var(--text-primary);">' + totalReadiness + '%</strong></div>' +
+            '<div class="checklist-list">' +
+              checklistKeys.map(function (skill, idx) {
+                const checked = Boolean(state.checklist[skill]);
+                return '<label class="checklist-item ' + (checked ? 'done' : '') + '">' +
+                  '<input type="checkbox" data-checklist-key="' + esc(skill) + '" ' + (checked ? 'checked' : '') + ' />' +
+                  '<span>' + (idx + 1) + '. ' + esc(skill) + '</span>' +
+                '</label>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+
+        container.innerHTML = '<div class="cabinet-grid">' + leftHtml + rightHtml + '</div>';
+      }
+
+      /* ==============================================================
+         MODALS & AUTH FORM
+         ============================================================== */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openAuthModal(isEdit) {
+        const titleEl = document.getElementById('auth-modal-title');
+        const submitEl = document.getElementById('auth-submit-btn');
+        const errEl = document.getElementById('auth-error');
+        if (errEl) errEl.textContent = '';
+
+        if (isEdit && state.user) {
+          if (titleEl) titleEl.textContent = 'Profilni Tahrirlash';
+          if (submitEl) submitEl.textContent = 'O‘zgarishlarni saqlash';
+          document.getElementById('auth-name').value = state.user.name;
+          document.getElementById('auth-age').value = state.user.age;
+          document.getElementById('auth-status').value = state.user.status;
+          document.getElementById('auth-current-income').value = state.user.currentIncome;
+          document.getElementById('auth-goal-income').value = state.user.goalIncome;
+        } else {
+          if (titleEl) titleEl.textContent = 'Shaxsiy Profil Yaratish';
+          if (submitEl) submitEl.textContent = 'Saqlash va Kirish';
+          document.getElementById('auth-name').value = state.passportDraftName || '';
+          document.getElementById('auth-age').value = '20';
+          document.getElementById('auth-status').value = 'Talaba';
+          document.getElementById('auth-current-income').value = '300';
+          document.getElementById('auth-goal-income').value = '4000';
+        }
+        openModal('modal-auth');
+      }
+
+      function renderAll() {
+        syncNavAuth();
+        renderMarketHeroAndKpis();
+        renderTimelineTable();
+        renderSectors();
+        renderCompare();
+        updateAdvisorSalaryDisplay();
+        runAdvisorAnalysis(false);
+        renderROI();
+        renderMyths();
+        renderRpgTree();
+        renderSimulator();
+        renderPassport();
+        renderCabinet();
+      }
+
+      /* ==============================================================
+         EVENT LISTENERS
+         ============================================================== */
+      document.addEventListener('click', function (e) {
+        const viewBtn = e.target.closest('[data-view]');
+        if (viewBtn) {
+          setView(viewBtn.dataset.view);
+          return;
+        }
+
+        const marketBtn = e.target.closest('.market-btn');
+        if (marketBtn) {
+          setMarket(marketBtn.dataset.market);
+          return;
+        }
+
+        const filterBtn = e.target.closest('[data-filter]');
+        if (filterBtn) {
+          state.filter = filterBtn.dataset.filter;
+          document.querySelectorAll('[data-filter]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.filter === state.filter));
+          });
+          renderTimelineTable();
+          return;
+        }
+
+        const sectorBtn = e.target.closest('[data-sector]');
+        if (sectorBtn) {
+          state.activeSector = sectorBtn.dataset.sector;
+          document.querySelectorAll('[data-sector]').forEach(function (b) {
+            b.setAttribute('aria-selected', String(b.dataset.sector === state.activeSector));
+          });
+          saveState();
+          renderSectors();
+          return;
+        }
+
+        const labBtn = e.target.closest('[data-lab]');
+        if (labBtn) {
+          setLabTab(labBtn.dataset.lab);
+          return;
+        }
+
+        const openDayBtn = e.target.closest('[data-open-day]');
+        if (openDayBtn) {
+          openDayModal(openDayBtn.dataset.openDay);
+          return;
+        }
+
+        const compareAddBtn = e.target.closest('[data-compare-add]');
+        if (compareAddBtn) {
+          const newId = compareAddBtn.dataset.compareAdd;
+          if (state.compareA !== newId) {
+            state.compareB = state.compareA;
+            state.compareA = newId;
+          }
+          const ca = document.getElementById('compare-a');
+          const cb = document.getElementById('compare-b');
+          if (ca) ca.value = state.compareA;
+          if (cb) cb.value = state.compareB;
+          saveState();
+          renderCompare();
+          const compSec = document.getElementById('compare-section');
+          if (compSec) compSec.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        const saveTargetBtn = e.target.closest('[data-save-target]');
+        if (saveTargetBtn) {
+          let matched = [];
+          try {
+            if (saveTargetBtn.dataset.matchedSkills) {
+              matched = JSON.parse(saveTargetBtn.dataset.matchedSkills);
+            }
+          } catch (err) { matched = []; }
+          saveTargetCareer(saveTargetBtn.dataset.saveTarget, matched);
+          return;
+        }
+
+        const rpgNode = e.target.closest('[data-rpg-level]');
+        if (rpgNode) {
+          const clickedLvl = Number(rpgNode.dataset.rpgLevel);
+          state.rpgLevel = (clickedLvl === state.rpgLevel && clickedLvl > 1) ? clickedLvl - 1 : clickedLvl;
+          saveState();
+          renderRpgTree();
+          renderPassport();
+          renderCabinet();
+          return;
+        }
+
+        const simOpt = e.target.closest('[data-sim-trait]');
+        if (simOpt) {
+          simAnswers.push(simOpt.dataset.simTrait);
+          simStep += 1;
+          if (simStep >= E.SIM_SCENARIOS.length) {
+            state.mindset = E.computeMindset(simAnswers);
+            saveState();
+            renderPassport();
+            renderCabinet();
+            showToast('Xarakter nishoningiz: ' + state.mindset.title + '!');
+          }
+          renderSimulator();
+          return;
+        }
+
+        if (e.target.closest('#sim-restart-btn')) {
+          simStep = 0;
+          simAnswers = [];
+          renderSimulator();
+          return;
+        }
+
+        if (e.target.closest('#sim-go-passport')) {
+          setLabTab('passport');
+          return;
+        }
+
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          closeModal(closeBtn.dataset.closeModal);
+          return;
+        }
+
+        if (e.target.classList.contains('modal-backdrop')) {
+          e.target.classList.remove('open');
+          return;
+        }
+
+        if (e.target.closest('#cabinet-open-register')) {
+          openAuthModal(false);
+          return;
+        }
+
+        if (e.target.closest('#cabinet-edit-btn')) {
+          openAuthModal(true);
+          return;
+        }
+
+        if (e.target.closest('#cabinet-passport-btn')) {
+          setView('lab');
+          setLabTab('passport');
+          return;
+        }
+
+        if (e.target.closest('#cabinet-logout-btn')) {
+          if (!logoutConfirmPending) {
+            logoutConfirmPending = true;
+            renderCabinet();
+            showToast('Chiqishni tasdiqlash uchun tugmani yana bir marta bosing');
+          } else {
+            logoutConfirmPending = false;
+            state.user = null;
+            saveState();
+            syncNavAuth();
+            renderCabinet();
+            renderPassport();
+            showToast('Tizimdan muvaffaqiyatli chiqdingiz');
+          }
+          return;
+        }
+      });
+
+      // Navbar auth buttons
+      ['nav-auth-btn', 'mobile-auth-btn'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', function () {
+          if (state.user) {
+            setView('cabinet');
+          } else {
+            openAuthModal(false);
+          }
+        });
+      });
+
+      // Mobile menu toggle
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Search & Sort
+      const searchEl = document.getElementById('career-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          state.search = searchEl.value;
+          renderTimelineTable();
+        });
+      }
+
+      const sortEl = document.getElementById('career-sort');
+      if (sortEl) {
+        sortEl.addEventListener('change', function () {
+          state.sort = sortEl.value;
+          renderTimelineTable();
+        });
+      }
+
+      // Compare selects
+      const compareAEl = document.getElementById('compare-a');
+      const compareBEl = document.getElementById('compare-b');
+      if (compareAEl) {
+        compareAEl.addEventListener('change', function () {
+          state.compareA = compareAEl.value;
+          saveState();
+          renderCompare();
+        });
+      }
+      if (compareBEl) {
+        compareBEl.addEventListener('change', function () {
+          state.compareB = compareBEl.value;
+          saveState();
+          renderCompare();
+        });
+      }
+
+      // Advisor form
+      const advisorSalaryEl = document.getElementById('advisor-salary');
+      if (advisorSalaryEl) {
+        advisorSalaryEl.addEventListener('input', updateAdvisorSalaryDisplay);
+      }
+      const advisorForm = document.getElementById('advisor-form');
+      if (advisorForm) {
+        advisorForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          runAdvisorAnalysis(true);
+        });
+      }
+
+      // ROI inputs
+      ['roi-career', 'roi-cost', 'roi-months'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', renderROI);
+        if (el) el.addEventListener('change', renderROI);
+      });
+
+      // RPG career select
+      const rpgSelect = document.getElementById('rpg-career-select');
+      if (rpgSelect) {
+        rpgSelect.addEventListener('change', function () {
+          state.rpgCareerId = rpgSelect.value;
+          saveState();
+          renderRpgTree();
+        });
+      }
+
+      // Passport live inputs & Print
+      const passNameInput = document.getElementById('passport-name-input');
+      if (passNameInput) {
+        passNameInput.addEventListener('input', function () {
+          state.passportDraftName = passNameInput.value;
+          if (state.user) {
+            state.user.name = passNameInput.value.trim() || state.user.name;
+            syncNavAuth();
+          }
+          saveState();
+          renderPassport();
+        });
+      }
+      const passCareerSel = document.getElementById('passport-career-select');
+      if (passCareerSel) {
+        passCareerSel.addEventListener('change', function () {
+          state.targetCareerId = passCareerSel.value;
+          saveState();
+          renderPassport();
+        });
+      }
+      const printBtn = document.getElementById('print-passport-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Cabinet checklist change (delegated)
+      document.addEventListener('change', function (e) {
+        const cb = e.target.closest('[data-checklist-key]');
+        if (!cb) return;
+        const key = cb.dataset.checklistKey;
+        state.checklist[key] = cb.checked;
+        saveState();
+        renderCabinet();
+        renderPassport();
+      });
+
+      // Auth form submit
+      const authForm = document.getElementById('auth-form');
+      if (authForm) {
+        authForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('auth-name').value.trim();
+          const age = Number(document.getElementById('auth-age').value);
+          const status = document.getElementById('auth-status').value;
+          const currentIncome = Math.max(0, Number(document.getElementById('auth-current-income').value) || 0);
+          const goalIncome = Math.max(100, Number(document.getElementById('auth-goal-income').value) || 1000);
+          const errEl = document.getElementById('auth-error');
+
+          if (name.length < 2) {
+            errEl.textContent = 'Iltimos, to‘liq ism-familiyangizni kiriting (kamida 2 belgi).';
+            return;
+          }
+          if (!Number.isFinite(age) || age < 12 || age > 75) {
+            errEl.textContent = 'Yosh 12 dan 75 gacha bo‘lishi kerak.';
+            return;
+          }
+
+          errEl.textContent = '';
+          state.user = {
+            name: name,
+            age: age,
+            status: status,
+            currentIncome: currentIncome,
+            goalIncome: goalIncome
+          };
+          state.passportDraftName = name;
+          logoutConfirmPending = false;
+          saveState();
+          closeModal('modal-auth');
+          syncNavAuth();
+          renderCabinet();
+          renderPassport();
+          showToast('Xush kelibsiz, ' + name + '! Profilingiz saqlandi.');
+        });
+      }
+
+      // Close modal on Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(function (m) {
+            m.classList.remove('open');
+          });
+        }
+      });
+
+      // Initialize app
+      if (state.mindset) {
+        simStep = -1;
+      }
+      populateCareerSelects();
+      document.querySelectorAll('.market-btn').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.market === state.market));
+      });
+      document.querySelectorAll('[data-sector]').forEach(function (btn) {
+        btn.setAttribute('aria-selected', String(btn.dataset.sector === state.activeSector));
+      });
+      setLabTab(state.activeLab);
+      syncAdvisorSalaryBounds();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
